@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WanderNest — Hidden India, Rediscovered</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #03080f;
+  --deep: #060e1c;
+  --mid: #0b1830;
+  --surface: #0f2040;
+  --glass: rgba(255,255,255,0.05);
+  --glass2: rgba(255,255,255,0.08);
+  --border: rgba(255,255,255,0.1);
+  --border2: rgba(255,255,255,0.18);
+  --ember: #ff5520;
+  --ember2: #ff8c42;
+  --gold: #e8b84b;
+  --gold2: #f5d78e;
+  --teal: #00c9b1;
+  --ice: #a0d8d0;
+  --snow: #d8eaf0;
+  --text: #e4ecf5;
+  --muted: rgba(228,236,245,0.5);
+  --muted2: rgba(228,236,245,0.35);
+  --r: 20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Outfit',sans-serif;background:var(--ink);color:var(--text);overflow-x:hidden;cursor:none}
+
+/* ═══ CUSTOM CURSOR ═══ */
+#cursor{position:fixed;width:12px;height:12px;background:var(--ember);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;mix-blend-mode:screen}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid rgba(255,85,32,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s ease}
+body:has(a:hover) #cursor,body:has(button:hover) #cursor{width:20px;height:20px;background:var(--gold)}
+body:has(a:hover) #cursor-ring,body:has(button:hover) #cursor-ring{width:56px;height:56px;border-color:var(--gold)}
+
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--deep)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--ember),var(--teal));border-radius:3px}
+
+/* ═══ NAV ═══ */
+nav{position:fixed;top:0;width:100%;z-index:1000;padding:0 56px;height:70px;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
+nav.scrolled{background:rgba(3,8,15,.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:700;letter-spacing:-.01em;background:linear-gradient(135deg,var(--gold),var(--ember));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:0;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.83rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:8px 18px;border-radius:50px;transition:all .25s}
+.nav-links a:hover{color:var(--text);background:var(--glass)}
+.nav-right{display:flex;gap:12px;align-items:center}
+.nav-search-btn{background:var(--glass);border:1px solid var(--border);color:var(--muted);padding:8px 16px;border-radius:50px;font-family:'Outfit',sans-serif;font-size:.82rem;cursor:none;transition:all .3s;display:flex;align-items:center;gap:6px}
+.nav-search-btn:hover{background:var(--glass2);color:var(--text)}
+.nav-cta{background:linear-gradient(135deg,var(--ember),var(--ember2));color:#fff;border:none;padding:10px 22px;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.83rem;cursor:none;letter-spacing:.02em;transition:all .3s;box-shadow:0 4px 20px rgba(255,85,32,.3)}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,85,32,.5)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:none;padding:8px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+
+/* ═══ SEARCH OVERLAY ═══ */
+#search-overlay{position:fixed;inset:0;background:rgba(3,8,15,.95);backdrop-filter:blur(30px);z-index:2000;display:flex;align-items:flex-start;justify-content:center;padding-top:120px;opacity:0;pointer-events:none;transition:opacity .3s}
+#search-overlay.open{opacity:1;pointer-events:all}
+.search-box{width:100%;max-width:680px;padding:0 24px}
+.search-input-wrap{position:relative;margin-bottom:32px}
+.search-input-wrap input{width:100%;background:var(--glass2);border:1px solid var(--border2);border-radius:16px;padding:20px 60px 20px 24px;font-family:'Outfit',sans-serif;font-size:1.2rem;color:var(--text);outline:none;transition:border .3s}
+.search-input-wrap input:focus{border-color:var(--ember)}
+.search-input-wrap input::placeholder{color:var(--muted)}
+.search-close{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);font-size:1.4rem;cursor:none}
+.search-suggestions h4{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;color:var(--gold);margin-bottom:16px;font-family:'JetBrains Mono',monospace}
+.search-tags{display:flex;flex-wrap:wrap;gap:10px}
+.search-tag{background:var(--glass);border:1px solid var(--border);color:var(--muted);padding:9px 18px;border-radius:50px;font-size:.84rem;cursor:none;transition:all .25s}
+.search-tag:hover{background:rgba(255,85,32,.15);border-color:var(--ember);color:var(--ember2)}
+
+/* ═══ HERO ═══ */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-canvas{position:absolute;inset:0}
+.parallax-layer{position:absolute;inset:0;will-change:transform}
+#hero-gradient{background:radial-gradient(ellipse 100% 60% at 50% 0%,rgba(255,85,32,.12),transparent 70%),radial-gradient(ellipse 70% 50% at 85% 90%,rgba(0,201,177,.08),transparent 60%),linear-gradient(180deg,rgba(3,8,15,.78) 0%,rgba(6,14,28,.72) 40%,rgba(12,24,48,.88) 100%)}
+.star-field{position:absolute;inset:0;overflow:hidden}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--d,3s) ease-in-out infinite var(--dl,0s)}
+@keyframes twinkle{0%,100%{opacity:var(--o,.5);transform:scale(1)}50%{opacity:.05;transform:scale(.7)}}
+.aurora{position:absolute;width:120%;height:300px;bottom:30%;left:-10%;background:linear-gradient(90deg,transparent,rgba(0,201,177,.06),rgba(255,85,32,.08),rgba(232,184,75,.06),transparent);filter:blur(40px);animation:auroraMove 12s ease-in-out infinite alternate}
+@keyframes auroraMove{from{transform:translateX(-5%) skewX(-3deg)}to{transform:translateX(5%) skewX(3deg)}}
+
+.hero-mountains{position:absolute;bottom:0;width:100%;pointer-events:none}
+.hero-content{position:relative;z-index:10;text-align:center;max-width:980px;padding:0 24px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(232,184,75,.08);border:1px solid rgba(232,184,75,.2);backdrop-filter:blur(12px);padding:8px 22px;border-radius:50px;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin-bottom:30px;animation:fadeUp .9s ease both}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(0,201,177,.5);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,201,177,.5)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7vw,6rem);font-weight:300;line-height:1.04;letter-spacing:-.03em;margin-bottom:22px;animation:fadeUp .9s .15s ease both}
+.hero-title em{font-style:italic;display:block;background:linear-gradient(135deg,var(--ember) 0%,var(--gold) 60%,var(--ember2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:560px;margin:0 auto 44px;line-height:1.75;font-weight:300;animation:fadeUp .9s .3s ease both}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeUp .9s .45s ease both}
+.btn-fire{background:linear-gradient(135deg,var(--ember),var(--ember2));color:#fff;border:none;padding:16px 36px;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.95rem;cursor:none;box-shadow:0 6px 30px rgba(255,85,32,.4);transition:all .3s;text-decoration:none;display:inline-flex;align-items:center;gap:10px;letter-spacing:.01em}
+.btn-fire:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(255,85,32,.55)}
+.btn-outline{background:var(--glass);border:1px solid var(--border2);backdrop-filter:blur(12px);color:var(--text);padding:16px 36px;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:500;font-size:.95rem;cursor:none;transition:all .3s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-outline:hover{background:var(--glass2);transform:translateY(-3px)}
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:10;animation:fadeUp .9s .6s ease both}
+.scroll-line{width:1px;height:50px;background:linear-gradient(var(--ember),transparent);animation:scrollLine 2s ease-in-out infinite}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.scroll-label{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);font-family:'JetBrains Mono',monospace}
+
+/* floating stat cards */
+.hero-float-cards{position:absolute;z-index:10;bottom:110px;width:100%;display:flex;justify-content:center;gap:20px;padding:0 24px;animation:fadeUp .9s .6s ease both}
+.float-card{background:rgba(6,14,28,.7);border:1px solid var(--border);backdrop-filter:blur(20px);border-radius:16px;padding:16px 24px;text-align:center;min-width:120px}
+.float-num{font-family:'JetBrains Mono',monospace;font-size:1.5rem;font-weight:500;background:linear-gradient(135deg,var(--gold),var(--ember));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;line-height:1}
+.float-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted2);margin-top:5px;display:block}
+
+/* ═══ SECTION BASE ═══ */
+section{padding:110px 56px}
+.s-label{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ember);margin-bottom:12px;display:flex;align-items:center;gap:14px}
+.s-label::before{content:'';width:28px;height:1px;background:var(--ember)}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:400;line-height:1.12;letter-spacing:-.02em;margin-bottom:14px}
+.s-sub{color:var(--muted);font-size:.95rem;line-height:1.75;max-width:520px;font-weight:300}
+
+/* ═══ WEATHER TICKER ═══ */
+#weather-bar{background:linear-gradient(90deg,var(--deep),var(--mid),var(--deep));border-bottom:1px solid var(--border);padding:11px 0;overflow:hidden;position:relative;z-index:5}
+.ticker-track{display:flex;gap:0;animation:tickerScroll 40s linear infinite;white-space:nowrap}
+@keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:10px;padding:0 40px;font-size:.78rem;color:var(--muted);font-family:'JetBrains Mono',monospace;border-right:1px solid var(--border)}
+.ticker-item .loc{color:var(--gold2);font-weight:500}
+.ticker-item .temp{color:var(--teal)}
+.ticker-item .cond{color:var(--muted2)}
+
+/* ═══ DESTINATIONS ═══ */
+#destinations{background:linear-gradient(180deg,var(--ink) 0%,var(--deep) 100%)}
+.dest-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px;flex-wrap:wrap;gap:16px}
+.dest-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:44px}
+.filter-btn{background:var(--glass);border:1px solid var(--border);color:var(--muted);padding:8px 18px;border-radius:50px;font-size:.78rem;font-weight:500;cursor:none;transition:all .25s;letter-spacing:.04em}
+.filter-btn.active,.filter-btn:hover{background:rgba(255,85,32,.12);border-color:var(--ember);color:var(--ember2)}
+.dest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px}
+.dest-card{border-radius:22px;overflow:hidden;background:var(--glass);border:1px solid var(--border);transition:all .45s cubic-bezier(.25,.46,.45,.94);cursor:none;position:relative}
+.dest-card:hover{transform:translateY(-10px);border-color:rgba(255,85,32,.35);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.dest-img-wrap{position:relative;overflow:hidden;height:240px}
+.dest-scene{width:100%;height:240px;display:block;transition:transform .6s ease}
+.dest-card:hover .dest-scene{transform:scale(1.06)}
+.dest-photo{width:100%;height:240px;object-fit:cover;display:block;transition:transform .6s ease}
+.dest-card:hover .dest-photo{transform:scale(1.06)}
+.dest-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 35%,rgba(3,8,15,.92) 100%)}
+.dest-top-badges{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;z-index:2}
+.dest-alt{background:rgba(3,8,15,.6);backdrop-filter:blur(10px);border:1px solid var(--border);color:var(--ice);padding:5px 12px;border-radius:50px;font-size:.7rem;font-family:'JetBrains Mono',monospace}
+.dest-season{background:rgba(0,201,177,.15);border:1px solid rgba(0,201,177,.3);color:var(--teal);padding:5px 12px;border-radius:50px;font-size:.7rem;font-weight:500}
+.dest-rating{position:absolute;bottom:20px;right:16px;z-index:2;background:rgba(232,184,75,.15);border:1px solid rgba(232,184,75,.3);color:var(--gold2);padding:5px 12px;border-radius:50px;font-size:.78rem;font-weight:600;font-family:'JetBrains Mono',monospace}
+.dest-body{padding:22px}
+.dest-name{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:600;margin-bottom:4px;line-height:1.1}
+.dest-region{color:var(--muted);font-size:.8rem;margin-bottom:16px;display:flex;align-items:center;gap:5px}
+.dest-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.dest-tag{background:rgba(0,201,177,.08);border:1px solid rgba(0,201,177,.18);color:var(--teal);padding:4px 11px;border-radius:50px;font-size:.7rem;font-weight:500}
+.dest-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:16px;border-top:1px solid var(--border)}
+.meta-k{font-size:.63rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted2);margin-bottom:3px}
+.meta-v{font-size:.85rem;font-weight:500}
+.dest-card-footer{padding:0 22px 22px;display:flex;gap:10px}
+.card-btn-book{flex:1;background:linear-gradient(135deg,var(--ember),var(--ember2));border:none;color:#fff;padding:11px;border-radius:12px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.82rem;cursor:none;transition:all .3s}
+.card-btn-book:hover{box-shadow:0 6px 20px rgba(255,85,32,.4);transform:translateY(-1px)}
+.card-btn-save{background:var(--glass);border:1px solid var(--border);color:var(--muted);padding:11px 14px;border-radius:12px;font-size:.9rem;cursor:none;transition:all .3s}
+.card-btn-save:hover,.card-btn-save.saved{background:rgba(232,184,75,.12);border-color:var(--gold);color:var(--gold)}
+
+/* ═══ INTERACTIVE MAP ═══ */
+#map-section{background:var(--deep);position:relative;overflow:hidden;padding:110px 0}
+.map-inner{padding:0 56px;display:grid;grid-template-columns:1fr 1.6fr;gap:56px;align-items:start}
+.map-legend{position:sticky;top:90px}
+.map-places{display:flex;flex-direction:column;gap:12px;margin-top:32px;max-height:420px;overflow-y:auto;padding-right:8px}
+.map-places::-webkit-scrollbar{width:3px}
+.map-places::-webkit-scrollbar-thumb{background:var(--ember);border-radius:2px}
+.map-place-item{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:14px 18px;cursor:none;transition:all .25s;display:flex;align-items:center;gap:14px}
+.map-place-item.active,.map-place-item:hover{background:rgba(255,85,32,.08);border-color:var(--ember)}
+.map-place-dot{width:10px;height:10px;border-radius:50%;background:var(--ember);flex-shrink:0;box-shadow:0 0 8px var(--ember)}
+.map-place-name{font-weight:600;font-size:.9rem;margin-bottom:2px}
+.map-place-state{font-size:.75rem;color:var(--muted)}
+.map-place-badge{margin-left:auto;background:rgba(0,201,177,.1);border:1px solid rgba(0,201,177,.2);color:var(--teal);padding:3px 10px;border-radius:50px;font-size:.68rem;font-family:'JetBrains Mono',monospace}
+.map-container{position:relative;background:var(--glass);border:1px solid var(--border);border-radius:28px;overflow:hidden;height:580px}
+.india-map-svg{width:100%;height:100%}
+.map-tooltip{position:absolute;background:rgba(3,8,15,.9);border:1px solid var(--border2);backdrop-filter:blur(16px);border-radius:14px;padding:14px 18px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:10;min-width:180px}
+.map-tooltip.show{opacity:1}
+.map-tt-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;margin-bottom:6px}
+.map-tt-row{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-bottom:3px}
+.map-tt-row span:last-child{color:var(--gold2)}
+
+/* ═══ AI PLANNER ═══ */
+#planner{background:linear-gradient(135deg,var(--deep) 0%,#0e1f3c 100%);position:relative;overflow:hidden}
+#planner::before{content:'';position:absolute;top:-300px;right:-300px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,85,32,.07),transparent 70%);pointer-events:none}
+#planner::after{content:'';position:absolute;bottom:-200px;left:-200px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,201,177,.06),transparent 70%);pointer-events:none}
+.planner-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;position:relative;z-index:1}
+
+/* Steps indicator */
+.step-indicator{display:flex;gap:0;margin-bottom:36px}
+.step-dot-wrap{display:flex;align-items:center;gap:0;flex:1}
+.step-dot-wrap:last-child{flex:0}
+.s-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;font-family:'JetBrains Mono',monospace;transition:all .4s;flex-shrink:0;border:2px solid var(--border);color:var(--muted);background:var(--glass)}
+.s-dot.done{background:linear-gradient(135deg,var(--ember),var(--ember2));border-color:var(--ember);color:#fff}
+.s-dot.active{background:var(--glass2);border-color:var(--ember);color:var(--ember2)}
+.s-line{flex:1;height:1px;background:var(--border);position:relative;overflow:hidden;margin:0 4px}
+.s-line-fill{height:100%;background:var(--ember);width:0;transition:width .5s ease}
+.s-line-fill.filled{width:100%}
+.step-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted2);margin-top:6px;text-align:center;font-family:'JetBrains Mono',monospace}
+
+.planner-form{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(24px);border-radius:26px;padding:44px;min-height:500px;position:relative}
+.form-step{display:none;animation:fadeIn .4s ease}
+.form-step.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.fg{margin-bottom:26px}
+.fl{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin-bottom:10px;font-family:'JetBrains Mono',monospace}
+.pills{display:flex;flex-wrap:wrap;gap:9px}
+.pill{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted);padding:9px 17px;border-radius:50px;font-size:.82rem;cursor:none;transition:all .25s;font-family:'Outfit',sans-serif}
+.pill.active,.pill:hover{background:rgba(255,85,32,.12);border-color:var(--ember);color:var(--ember2)}
+.pill.multi.active{background:rgba(0,201,177,.1);border-color:var(--teal);color:var(--teal)}
+.inp{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:14px;padding:13px 18px;color:var(--text);font-family:'Outfit',sans-serif;font-size:.92rem;outline:none;transition:border .3s}
+.inp:focus{border-color:var(--ember)}
+.inp::placeholder{color:var(--muted)}
+.inp-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+select.inp{cursor:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ff5520' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+select.inp option{background:#0f2040}
+.range-track{position:relative;margin:8px 0}
+.range-track input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:3px;background:var(--border);outline:none;cursor:none}
+.range-track input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--ember),var(--gold));box-shadow:0 0 12px rgba(255,85,32,.5);cursor:none}
+.range-vals{display:flex;justify-content:space-between;margin-top:8px}
+.range-val{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--gold)}
+.form-nav{display:flex;justify-content:space-between;margin-top:32px;padding-top:24px;border-top:1px solid var(--border)}
+.btn-prev{background:var(--glass);border:1px solid var(--border);color:var(--muted);padding:12px 22px;border-radius:12px;font-family:'Outfit',sans-serif;font-weight:500;font-size:.85rem;cursor:none;transition:all .3s}
+.btn-prev:hover{background:var(--glass2);color:var(--text)}
+.btn-next{background:linear-gradient(135deg,var(--ember),var(--ember2));color:#fff;border:none;padding:12px 28px;border-radius:12px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;cursor:none;transition:all .3s;box-shadow:0 4px 16px rgba(255,85,32,.3);display:flex;align-items:center;gap:8px}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,85,32,.4)}
+.form-step-count{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted2)}
+
+/* Checkbox custom */
+.check-group{display:flex;flex-direction:column;gap:10px}
+.check-item{display:flex;align-items:center;gap:12px;cursor:none;padding:12px 16px;background:var(--glass);border:1px solid var(--border);border-radius:12px;transition:all .25s}
+.check-item:hover{background:var(--glass2);border-color:var(--border2)}
+.check-item input[type=checkbox]{display:none}
+.check-box{width:18px;height:18px;border:2px solid var(--border);border-radius:5px;display:flex;align-items:center;justify-content:center;transition:all .25s;flex-shrink:0}
+.check-item input:checked + .check-box{background:var(--teal);border-color:var(--teal)}
+.check-item input:checked + .check-box::after{content:'✓';color:#000;font-size:.75rem;font-weight:700}
+.check-text{font-size:.88rem}
+
+/* AI result panel */
+.ai-result{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(24px);border-radius:26px;padding:36px}
+.ai-thinking{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.ai-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--ember),var(--teal));display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.ai-status{font-size:.8rem;color:var(--teal);font-family:'JetBrains Mono',monospace;letter-spacing:.06em}
+.ai-result-title{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;margin-bottom:8px}
+.ai-result-sub{font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:24px}
+.itinerary-days{display:flex;flex-direction:column;gap:0}
+.itin-day{display:flex;gap:18px;position:relative;padding-bottom:20px}
+.itin-day:last-child{padding-bottom:0}
+.day-marker{display:flex;flex-direction:column;align-items:center;gap:0;flex-shrink:0;width:40px}
+.day-circle{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--ember),var(--gold));display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;font-family:'JetBrains Mono',monospace;color:#fff;flex-shrink:0}
+.day-line{flex:1;width:1.5px;background:linear-gradient(var(--ember),transparent);margin-top:4px}
+.day-content{padding-top:6px;padding-bottom:0;flex:1}
+.day-title{font-weight:600;font-size:.9rem;margin-bottom:4px}
+.day-desc{font-size:.8rem;color:var(--muted);line-height:1.6}
+.ai-insights-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.ai-insight-card{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:14px;padding:14px}
+.ai-insight-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted2);margin-bottom:5px;font-family:'JetBrains Mono',monospace}
+.ai-insight-val{font-size:.95rem;font-weight:600}
+
+/* ═══ ACTIVITIES ═══ */
+#activities{background:var(--ink);position:relative}
+.activities-header{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:60px}
+.act-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.act-card{background:var(--glass);border:1px solid var(--border);border-radius:22px;padding:30px 24px;transition:all .45s;cursor:none;position:relative;overflow:hidden;background-blend-mode:overlay}
+.act-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,85,32,.1),rgba(0,201,177,.06));opacity:0;transition:opacity .4s;z-index:0}
+.act-card:hover{transform:translateY(-10px);border-color:rgba(255,85,32,.3);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.act-card:hover::after{opacity:1}
+.act-icon-wrap,.act-name,.act-desc,.act-stat{position:relative;z-index:1}
+.act-icon-wrap{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;margin-bottom:20px;position:relative;z-index:1}
+.act-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;margin-bottom:8px;position:relative;z-index:1}
+.act-desc{color:var(--muted);font-size:.82rem;line-height:1.7;margin-bottom:16px;position:relative;z-index:1}
+.act-stat{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--ember2);position:relative;z-index:1}
+
+/* ═══ PACKAGES ═══ */
+#packages{background:linear-gradient(180deg,var(--deep) 0%,var(--ink) 100%)}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.pkg-card{background:var(--glass);border:1px solid var(--border);border-radius:26px;padding:40px 32px;position:relative;overflow:hidden;transition:all .4s;background-blend-mode:overlay}
+.pkg-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;z-index:2}
+.pkg-card>*{position:relative;z-index:1}
+.pkg-backpacker::before{background:linear-gradient(90deg,var(--teal),var(--ice))}
+.pkg-comfortable::before{background:linear-gradient(90deg,var(--ember),var(--gold))}
+.pkg-luxury::before{background:linear-gradient(90deg,var(--gold),var(--ember2))}
+.pkg-card.featured{border-color:rgba(255,85,32,.4);background:linear-gradient(135deg,rgba(255,85,32,.06),rgba(232,184,75,.03))}
+.pkg-card:hover{transform:translateY(-8px);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.pkg-label{position:absolute;top:20px;right:20px;background:linear-gradient(135deg,var(--ember),var(--ember2));color:#fff;padding:4px 14px;border-radius:50px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.pkg-icon{font-size:2.8rem;margin-bottom:18px;display:block;filter:drop-shadow(0 4px 12px rgba(255,85,32,.3))}
+.pkg-name{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;margin-bottom:5px}
+.pkg-tagline{color:var(--muted);font-size:.82rem;margin-bottom:22px}
+.pkg-price{font-family:'JetBrains Mono',monospace;font-size:2.2rem;font-weight:500;background:linear-gradient(135deg,var(--gold),var(--ember));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.pkg-per{color:var(--muted2);font-size:.75rem;margin:4px 0 26px}
+.pkg-features{list-style:none;margin-bottom:30px}
+.pkg-features li{display:flex;align-items:center;gap:10px;font-size:.84rem;color:var(--muted);margin-bottom:11px}
+.pkg-features li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.pkg-cta{width:100%;padding:14px;border-radius:14px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.9rem;cursor:none;transition:all .3s;border:none}
+.pkg-cta.ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.pkg-cta.ghost:hover{background:var(--glass);color:var(--text)}
+.pkg-cta.solid{background:linear-gradient(135deg,var(--ember),var(--ember2));color:#fff;box-shadow:0 4px 20px rgba(255,85,32,.3)}
+.pkg-cta.solid:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,85,32,.5)}
+
+/* ═══ GALLERY ═══ */
+#gallery{background:var(--ink);padding:110px 0}
+.gallery-header{padding:0 56px 48px}
+.gallery-mosaic{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:80px;gap:12px;padding:0 56px}
+.gal-item{border-radius:16px;overflow:hidden;position:relative;cursor:none;background:var(--glass)}
+.gal-item:nth-child(1){grid-column:span 5;grid-row:span 5}
+.gal-item:nth-child(2){grid-column:span 4;grid-row:span 3}
+.gal-item:nth-child(3){grid-column:span 3;grid-row:span 3}
+.gal-item:nth-child(4){grid-column:span 4;grid-row:span 2}
+.gal-item:nth-child(5){grid-column:span 3;grid-row:span 3}
+.gal-item:nth-child(6){grid-column:span 4;grid-row:span 2}
+.gal-scene{width:100%;height:100%;display:block;transition:transform .6s ease;object-fit:cover}
+.gal-item:hover .gal-scene{transform:scale(1.08)}
+.gal-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(3,8,15,.8) 0%,transparent 55%);opacity:0;transition:opacity .35s;display:flex;align-items:flex-end;padding:18px}
+.gal-item:hover .gal-overlay{opacity:1}
+.gal-caption{color:#fff;font-size:.8rem;font-weight:500}
+
+/* ═══ TESTIMONIALS ═══ */
+#testimonials{background:linear-gradient(135deg,var(--deep) 0%,#0c1e38 100%)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.testi-card{background:var(--glass);border:1px solid var(--border);border-radius:22px;padding:34px;transition:all .4s;position:relative;overflow:hidden}
+.testi-card::before{content:'"';position:absolute;top:-10px;right:24px;font-family:'Cormorant Garamond',serif;font-size:9rem;font-weight:700;color:rgba(255,85,32,.06);line-height:1;pointer-events:none}
+.testi-card:hover{transform:translateY(-6px);border-color:rgba(0,201,177,.25);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.testi-stars{color:var(--gold);font-size:.95rem;letter-spacing:2px;margin-bottom:16px}
+.testi-text{color:var(--muted);font-size:.9rem;line-height:1.8;margin-bottom:24px;font-weight:300;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:14px}
+.testi-avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;color:#fff;flex-shrink:0}
+.testi-name{font-weight:600;font-size:.9rem;margin-bottom:2px}
+.testi-trip{color:var(--muted2);font-size:.75rem}
+.testi-verified{display:inline-flex;align-items:center;gap:4px;background:rgba(0,201,177,.1);border:1px solid rgba(0,201,177,.2);color:var(--teal);padding:2px 9px;border-radius:50px;font-size:.65rem;font-family:'JetBrains Mono',monospace;margin-left:auto}
+
+/* ═══ TRIP CALCULATOR ═══ */
+#calculator{background:var(--deep)}
+.calc-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.calc-form{background:var(--glass);border:1px solid var(--border);border-radius:26px;padding:44px}
+.calc-result{background:var(--glass);border:1px solid var(--border);border-radius:26px;padding:44px}
+.cost-breakdown{display:flex;flex-direction:column;gap:14px;margin:24px 0}
+.cost-row{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(255,255,255,.03);border-radius:10px}
+.cost-label{font-size:.85rem;color:var(--muted)}
+.cost-val{font-family:'JetBrains Mono',monospace;font-size:.9rem;color:var(--gold2);font-weight:500}
+.cost-total{border-top:1px solid var(--border);padding-top:18px;margin-top:6px;display:flex;justify-content:space-between;align-items:baseline}
+.cost-total-label{font-size:.9rem;font-weight:600}
+.cost-total-val{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:500;background:linear-gradient(135deg,var(--gold),var(--ember));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cost-note{font-size:.75rem;color:var(--muted2);margin-top:8px;line-height:1.6}
+.cost-bar-wrap{margin:20px 0}
+.cost-bar-item{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:.78rem}
+.cost-bar-label{width:90px;color:var(--muted);flex-shrink:0}
+.cost-bar-track{flex:1;height:7px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}
+.cost-bar-fill{height:100%;border-radius:4px;transition:width .8s ease}
+.cost-bar-pct{width:36px;text-align:right;color:var(--muted2);font-family:'JetBrains Mono',monospace;font-size:.7rem}
+
+/* ═══ NEWSLETTER ═══ */
+#newsletter{background:var(--ink);position:relative;overflow:hidden}
+#newsletter::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(255,85,32,.09),transparent 70%)}
+.nl-inner{max-width:640px;margin:0 auto;text-align:center;position:relative}
+.nl-form{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;justify-content:center}
+.nl-inp{flex:1;min-width:240px;padding:16px 22px;background:var(--glass2);border:1px solid var(--border2);backdrop-filter:blur(10px);border-radius:50px;color:var(--text);font-family:'Outfit',sans-serif;font-size:.92rem;outline:none;transition:border .3s}
+.nl-inp::placeholder{color:var(--muted)}
+.nl-inp:focus{border-color:var(--ember)}
+.nl-perks{display:flex;justify-content:center;gap:28px;margin-top:24px;flex-wrap:wrap}
+.nl-perk{display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--muted)}
+.nl-perk::before{content:'✦';color:var(--gold);font-size:.65rem}
+
+/* ═══ BOOKING MODAL ═══ */
+#booking-modal{position:fixed;inset:0;background:rgba(3,8,15,.92);backdrop-filter:blur(30px);z-index:3000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .35s}
+#booking-modal.open{opacity:1;pointer-events:all}
+.modal-box{background:var(--deep);border:1px solid var(--border2);border-radius:28px;width:100%;max-width:760px;max-height:92vh;overflow-y:auto;position:relative}
+.modal-box::-webkit-scrollbar{width:3px}
+.modal-box::-webkit-scrollbar-thumb{background:var(--ember)}
+.modal-header{padding:32px 40px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600}
+.modal-close{background:var(--glass);border:1px solid var(--border);color:var(--muted);width:36px;height:36px;border-radius:50%;font-size:1.1rem;cursor:none;display:flex;align-items:center;justify-content:center;transition:all .25s}
+.modal-close:hover{background:rgba(255,85,32,.15);border-color:var(--ember);color:var(--ember)}
+.modal-body{padding:32px 40px 40px}
+.modal-steps{display:flex;gap:0;margin-bottom:36px;overflow-x:auto;padding-bottom:4px}
+.modal-step-btn{display:flex;align-items:center;gap:0;white-space:nowrap}
+.modal-step-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;font-family:'JetBrains Mono',monospace;border:2px solid var(--border);color:var(--muted);background:var(--glass);flex-shrink:0;transition:all .3s}
+.modal-step-num.done{background:var(--ember);border-color:var(--ember);color:#fff}
+.modal-step-num.current{border-color:var(--ember);color:var(--ember2);background:rgba(255,85,32,.1)}
+.modal-step-lbl{font-size:.72rem;color:var(--muted);margin-left:8px;transition:color .3s}
+.modal-step-lbl.current{color:var(--text)}
+.modal-step-sep{width:24px;height:1px;background:var(--border);margin:0 8px;flex-shrink:0}
+
+.mform-section{margin-bottom:28px}
+.mform-section h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin-bottom:16px;font-family:'JetBrains Mono',monospace;display:flex;align-items:center;gap:10px}
+.mform-section h4::before{content:'';width:18px;height:1px;background:var(--gold)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.form-field{display:flex;flex-direction:column;gap:7px}
+.form-field label{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.form-field input,.form-field select,.form-field textarea{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:12px;padding:12px 16px;color:var(--text);font-family:'Outfit',sans-serif;font-size:.88rem;outline:none;transition:border .3s;width:100%}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--ember)}
+.form-field input::placeholder,.form-field textarea::placeholder{color:var(--muted2)}
+.form-field select{cursor:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23ff5520' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:10px}
+.form-field select option{background:#0f2040}
+.form-field textarea{resize:vertical;min-height:80px}
+.add-ons-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.addon-item{background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:14px;cursor:none;transition:all .25s;display:flex;align-items:center;gap:12px}
+.addon-item:hover,.addon-item.selected{background:rgba(0,201,177,.08);border-color:var(--teal)}
+.addon-icon{font-size:1.3rem}
+.addon-info{flex:1}
+.addon-name{font-size:.82rem;font-weight:600;margin-bottom:2px}
+.addon-price{font-size:.72rem;color:var(--teal);font-family:'JetBrains Mono',monospace}
+.addon-check{width:18px;height:18px;border:2px solid var(--border);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .25s;margin-left:auto}
+.addon-item.selected .addon-check{background:var(--teal);border-color:var(--teal)}
+.addon-item.selected .addon-check::after{content:'✓';color:#000;font-size:.65rem;font-weight:700}
+
+/* Booking summary */
+.booking-summary{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:24px}
+.summary-row{display:flex;justify-content:space-between;margin-bottom:10px;font-size:.85rem}
+.summary-label{color:var(--muted)}
+.summary-val{font-weight:500}
+.summary-total{border-top:1px solid var(--border);padding-top:14px;margin-top:4px;display:flex;justify-content:space-between;align-items:baseline}
+.summary-total-label{font-weight:600}
+.summary-total-val{font-family:'JetBrains Mono',monospace;font-size:1.5rem;background:linear-gradient(135deg,var(--gold),var(--ember));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.payment-methods{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.pay-method{background:var(--glass);border:1px solid var(--border);border-radius:10px;padding:10px 16px;cursor:none;font-size:.8rem;transition:all .25s;display:flex;align-items:center;gap:8px}
+.pay-method.active,.pay-method:hover{background:rgba(255,85,32,.1);border-color:var(--ember);color:var(--ember2)}
+.modal-footer{padding:0 40px 32px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:24px}
+.modal-prev{background:var(--glass);border:1px solid var(--border);color:var(--muted);padding:12px 22px;border-radius:12px;font-family:'Outfit',sans-serif;font-weight:500;font-size:.85rem;cursor:none;transition:all .3s}
+.modal-prev:hover{background:var(--glass2);color:var(--text)}
+.modal-next{background:linear-gradient(135deg,var(--ember),var(--ember2));color:#fff;border:none;padding:13px 30px;border-radius:12px;font-family:'Outfit',sans-serif;font-weight:700;font-size:.88rem;cursor:none;transition:all .3s;box-shadow:0 4px 16px rgba(255,85,32,.3);display:flex;align-items:center;gap:8px}
+.modal-next:hover{box-shadow:0 8px 28px rgba(255,85,32,.5);transform:translateY(-2px)}
+.modal-next:disabled{opacity:.5;pointer-events:none}
+
+/* Success state */
+.booking-success{text-align:center;padding:40px 0}
+.success-icon{font-size:4rem;margin-bottom:20px;display:block;animation:bounceIn .6s ease}
+@keyframes bounceIn{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.success-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;margin-bottom:12px}
+.success-sub{color:var(--muted);line-height:1.7;margin-bottom:28px}
+.booking-ref{background:rgba(0,201,177,.08);border:1px solid rgba(0,201,177,.2);border-radius:14px;padding:16px 24px;font-family:'JetBrains Mono',monospace;font-size:1.1rem;color:var(--teal);display:inline-block;margin-bottom:24px}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--ink);border-top:1px solid var(--border);padding:72px 56px 32px}
+.footer-top{display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr 1.5fr;gap:48px;margin-bottom:56px}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;background:linear-gradient(135deg,var(--gold),var(--ember));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:14px}
+.footer-desc{color:var(--muted);font-size:.83rem;line-height:1.8;margin-bottom:22px;max-width:280px;font-weight:300}
+.social-row{display:flex;gap:10px}
+.soc{width:38px;height:38px;border-radius:10px;background:var(--glass);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--muted);font-size:.95rem;transition:all .3s;cursor:none}
+.soc:hover{background:rgba(255,85,32,.12);border-color:var(--ember);color:var(--ember2);transform:translateY(-2px)}
+.footer-col h4{font-size:.68rem;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);margin-bottom:18px;font-family:'JetBrains Mono',monospace}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:.83rem;transition:color .3s;font-weight:300}
+.footer-links a:hover{color:var(--ember2)}
+.footer-newsletter-col p{color:var(--muted);font-size:.82rem;line-height:1.7;margin-bottom:14px;font-weight:300}
+.footer-nl{display:flex;flex-direction:column;gap:8px}
+.footer-nl input{background:var(--glass);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-family:'Outfit',sans-serif;font-size:.83rem;outline:none;transition:border .3s}
+.footer-nl input:focus{border-color:var(--ember)}
+.footer-nl input::placeholder{color:var(--muted2)}
+.footer-nl button{background:linear-gradient(135deg,var(--ember),var(--ember2));border:none;border-radius:10px;padding:11px;color:#fff;font-family:'Outfit',sans-serif;font-weight:600;font-size:.83rem;cursor:none;transition:all .3s}
+.footer-nl button:hover{transform:translateY(-1px)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-bottom p{color:var(--muted2);font-size:.78rem}
+.footer-badges{display:flex;gap:10px;flex-wrap:wrap}
+.footer-badge{background:var(--glass);border:1px solid var(--border);color:var(--muted2);padding:5px 12px;border-radius:50px;font-size:.68rem;font-family:'JetBrains Mono',monospace}
+
+/* ═══ ANIMATIONS & UTILS ═══ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .75s ease,transform .75s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .75s ease,transform .75s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .75s ease,transform .75s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1100px){
+  .activities-grid{display:none}
+  .act-list{grid-template-columns:repeat(2,1fr)}
+  .pkg-grid{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr 1fr;gap:32px}
+  .planner-grid{grid-template-columns:1fr}
+  .map-inner{grid-template-columns:1fr;padding:0 32px}
+  .calc-inner{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  section{padding:72px 20px}
+  .dest-grid{grid-template-columns:1fr}
+  .pkg-grid{grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .act-list{grid-template-columns:1fr}
+  .gallery-mosaic{grid-template-columns:repeat(2,1fr);padding:0 20px}
+  .gal-item:nth-child(n){grid-column:span 1;grid-row:span 2}
+  .footer-top{grid-template-columns:1fr;gap:28px}
+  .hero-float-cards{display:none}
+  .modal-body{padding:20px 24px 24px}
+  .modal-header{padding:24px}
+  .form-row,.form-row-3{grid-template-columns:1fr}
+  .add-ons-grid{grid-template-columns:1fr}
+  .modal-footer{padding:0 24px 24px;padding-top:20px}
+  .calc-inner,.map-inner{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- SEARCH OVERLAY -->
+<div id="search-overlay">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <input type="text" id="search-input" placeholder="Search destinations, activities, states…" autocomplete="off">
+      <button class="search-close" onclick="closeSearch()">✕</button>
+    </div>
+    <div class="search-suggestions">
+      <h4>Popular Searches</h4>
+      <div class="search-tags">
+        <button class="search-tag" onclick="searchFor('Spiti Valley')">Spiti Valley</button>
+        <button class="search-tag" onclick="searchFor('Ladakh Bike Trip')">Ladakh Bike Trip</button>
+        <button class="search-tag" onclick="searchFor('Kasol Kheerganga')">Kasol Kheerganga</button>
+        <button class="search-tag" onclick="searchFor('Chopta Tungnath Trek')">Chopta Tungnath</button>
+        <button class="search-tag" onclick="searchFor('Ziro Valley')">Ziro Valley</button>
+        <button class="search-tag" onclick="searchFor('Coorg Monsoon')">Coorg Monsoon</button>
+        <button class="search-tag" onclick="searchFor('Dzukou Valley')">Dzukou Valley</button>
+        <button class="search-tag" onclick="searchFor('Hampta Pass')">Hampta Pass</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div id="booking-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Book Your Adventure</div>
+        <div style="color:var(--muted);font-size:.8rem;margin-top:4px" id="modal-dest-name">Spiti Valley Expedition</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-steps">
+        <div class="modal-step-btn">
+          <div class="modal-step-num current" id="ms1">1</div>
+          <span class="modal-step-lbl current" id="msl1">Trip Details</span>
+        </div>
+        <div class="modal-step-sep"></div>
+        <div class="modal-step-btn">
+          <div class="modal-step-num" id="ms2">2</div>
+          <span class="modal-step-lbl" id="msl2">Travellers</span>
+        </div>
+        <div class="modal-step-sep"></div>
+        <div class="modal-step-btn">
+          <div class="modal-step-num" id="ms3">3</div>
+          <span class="modal-step-lbl" id="msl3">Add-ons</span>
+        </div>
+        <div class="modal-step-sep"></div>
+        <div class="modal-step-btn">
+          <div class="modal-step-num" id="ms4">4</div>
+          <span class="modal-step-lbl" id="msl4">Payment</span>
+        </div>
+        <div class="modal-step-sep"></div>
+        <div class="modal-step-btn">
+          <div class="modal-step-num" id="ms5">5</div>
+          <span class="modal-step-lbl" id="msl5">Confirm</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Trip Details -->
+      <div id="mstep1" class="form-step active">
+        <div class="mform-section">
+          <h4>Select Destination & Package</h4>
+          <div class="form-row" style="margin-bottom:14px">
+            <div class="form-field">
+              <label>Destination</label>
+              <select class="inp" id="book-dest">
+                <option>Spiti Valley, Himachal</option>
+                <option>Tungnath, Uttarakhand</option>
+                <option>Auli Ski Resort</option>
+                <option>Mukteshwar, Nainital</option>
+                <option>Kasol, Parvati Valley</option>
+                <option>Ladakh Circuit</option>
+                <option>Ziro Valley, Arunachal</option>
+                <option>Dzukou Valley, Nagaland</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Package Type</label>
+              <select class="inp" id="book-pkg">
+                <option>Backpacker — ₹6,999</option>
+                <option selected>Comfortable — ₹18,499</option>
+                <option>Luxury — ₹52,999</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Start Date</label>
+              <input type="date" class="inp" id="book-start" min="2025-01-01">
+            </div>
+            <div class="form-field">
+              <label>End Date</label>
+              <input type="date" class="inp" id="book-end">
+            </div>
+          </div>
+        </div>
+        <div class="mform-section">
+          <h4>Group Size</h4>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Adults (18+)</label>
+              <input type="number" class="inp" value="2" min="1" max="20" id="book-adults">
+            </div>
+            <div class="form-field">
+              <label>Children (5–17)</label>
+              <input type="number" class="inp" value="0" min="0" max="10" id="book-children">
+            </div>
+          </div>
+        </div>
+        <div class="mform-section">
+          <h4>Special Requests</h4>
+          <div class="form-field">
+            <label>Any dietary or accessibility needs?</label>
+            <textarea class="inp" placeholder="e.g. Vegetarian meals, wheelchair access, high-altitude medical history…"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Travellers -->
+      <div id="mstep2" class="form-step">
+        <div class="mform-section">
+          <h4>Lead Traveller</h4>
+          <div class="form-row" style="margin-bottom:14px">
+            <div class="form-field">
+              <label>First Name</label>
+              <input type="text" class="inp" placeholder="Aryan">
+            </div>
+            <div class="form-field">
+              <label>Last Name</label>
+              <input type="text" class="inp" placeholder="Mehta">
+            </div>
+          </div>
+          <div class="form-row" style="margin-bottom:14px">
+            <div class="form-field">
+              <label>Email Address</label>
+              <input type="email" class="inp" placeholder="aryan@email.com">
+            </div>
+            <div class="form-field">
+              <label>Phone Number</label>
+              <input type="tel" class="inp" placeholder="+91 98765 43210">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Date of Birth</label>
+              <input type="date" class="inp">
+            </div>
+            <div class="form-field">
+              <label>Nationality</label>
+              <select class="inp">
+                <option>Indian</option>
+                <option>NRI</option>
+                <option>International</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="mform-section">
+          <h4>Emergency Contact</h4>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Contact Name</label>
+              <input type="text" class="inp" placeholder="Priya Mehta">
+            </div>
+            <div class="form-field">
+              <label>Contact Phone</label>
+              <input type="tel" class="inp" placeholder="+91 99999 00000">
+            </div>
+          </div>
+        </div>
+        <div class="mform-section">
+          <h4>Experience & Fitness</h4>
+          <div class="form-row-3">
+            <div class="form-field">
+              <label>Trek Experience</label>
+              <select class="inp">
+                <option>Beginner</option>
+                <option selected>Intermediate</option>
+                <option>Advanced</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Fitness Level</label>
+              <select class="inp">
+                <option>Low</option>
+                <option selected>Moderate</option>
+                <option>High</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Any Conditions</label>
+              <select class="inp">
+                <option>None</option>
+                <option>Asthma</option>
+                <option>Heart</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Add-ons -->
+      <div id="mstep3" class="form-step">
+        <div class="mform-section">
+          <h4>Enhance Your Experience</h4>
+          <div class="add-ons-grid" id="addons-grid">
+            <div class="addon-item" onclick="toggleAddon(this,1500)">
+              <div class="addon-icon">📸</div>
+              <div class="addon-info"><div class="addon-name">Professional Photographer</div><div class="addon-price">+₹1,500/day</div></div>
+              <div class="addon-check"></div>
+            </div>
+            <div class="addon-item" onclick="toggleAddon(this,2000)">
+              <div class="addon-icon">🚁</div>
+              <div class="addon-info"><div class="addon-name">Helicopter Transfer</div><div class="addon-price">+₹2,000/person</div></div>
+              <div class="addon-check"></div>
+            </div>
+            <div class="addon-item" onclick="toggleAddon(this,800)">
+              <div class="addon-icon">🧘</div>
+              <div class="addon-info"><div class="addon-name">Yoga & Wellness Sessions</div><div class="addon-price">+₹800/person</div></div>
+              <div class="addon-check"></div>
+            </div>
+            <div class="addon-item" onclick="toggleAddon(this,1200)">
+              <div class="addon-icon">🍽️</div>
+              <div class="addon-info"><div class="addon-name">Gourmet Himalayan Meals</div><div class="addon-price">+₹1,200/person</div></div>
+              <div class="addon-check"></div>
+            </div>
+            <div class="addon-item" onclick="toggleAddon(this,600)">
+              <div class="addon-icon">🎒</div>
+              <div class="addon-info"><div class="addon-name">Equipment Rental Kit</div><div class="addon-price">+₹600/person</div></div>
+              <div class="addon-check"></div>
+            </div>
+            <div class="addon-item" onclick="toggleAddon(this,900)">
+              <div class="addon-icon">🛡️</div>
+              <div class="addon-info"><div class="addon-name">Travel Insurance</div><div class="addon-price">+₹900/person</div></div>
+              <div class="addon-check"></div>
+            </div>
+            <div class="addon-item" onclick="toggleAddon(this,500)">
+              <div class="addon-icon">📡</div>
+              <div class="addon-info"><div class="addon-name">Satellite Communication</div><div class="addon-price">+₹500/trip</div></div>
+              <div class="addon-check"></div>
+            </div>
+            <div class="addon-item" onclick="toggleAddon(this,1800)">
+              <div class="addon-icon">🎿</div>
+              <div class="addon-info"><div class="addon-name">Snow Sports Lessons</div><div class="addon-price">+₹1,800/person</div></div>
+              <div class="addon-check"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mform-section" style="margin-top:28px">
+          <h4>Accommodation Preference</h4>
+          <div class="pills">
+            <button class="pill active" onclick="selPill(this)">Standard Room</button>
+            <button class="pill" onclick="selPill(this)">Deluxe Room</button>
+            <button class="pill" onclick="selPill(this)">Private Tent</button>
+            <button class="pill" onclick="selPill(this)">Luxury Suite</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Payment -->
+      <div id="mstep4" class="form-step">
+        <div class="mform-section">
+          <h4>Booking Summary</h4>
+          <div class="booking-summary" id="booking-summary">
+            <div class="summary-row"><span class="summary-label">Destination</span><span class="summary-val" id="sum-dest">Spiti Valley</span></div>
+            <div class="summary-row"><span class="summary-label">Package</span><span class="summary-val" id="sum-pkg">Comfortable</span></div>
+            <div class="summary-row"><span class="summary-label">Duration</span><span class="summary-val" id="sum-dur">7 Days</span></div>
+            <div class="summary-row"><span class="summary-label">Travellers</span><span class="summary-val" id="sum-pax">2 Adults</span></div>
+            <div class="summary-row"><span class="summary-label">Add-ons</span><span class="summary-val" id="sum-addons">None</span></div>
+            <div class="summary-total"><span class="summary-total-label">Total</span><span class="summary-total-val" id="sum-total">₹36,998</span></div>
+          </div>
+        </div>
+        <div class="mform-section">
+          <h4>Payment Method</h4>
+          <div class="payment-methods">
+            <button class="pay-method active" onclick="selPay(this)">💳 Credit / Debit Card</button>
+            <button class="pay-method" onclick="selPay(this)">📱 UPI</button>
+            <button class="pay-method" onclick="selPay(this)">🏦 Net Banking</button>
+            <button class="pay-method" onclick="selPay(this)">💰 EMI</button>
+          </div>
+        </div>
+        <div class="mform-section" id="card-fields">
+          <div class="form-field" style="margin-bottom:14px">
+            <label>Card Number</label>
+            <input type="text" class="inp" placeholder="4242 4242 4242 4242" maxlength="19" id="card-num">
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Expiry Date</label>
+              <input type="text" class="inp" placeholder="MM / YY" maxlength="7">
+            </div>
+            <div class="form-field">
+              <label>CVV</label>
+              <input type="text" class="inp" placeholder="•••" maxlength="3">
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:16px">
+          <div style="width:22px;height:22px;border-radius:50%;background:rgba(0,201,177,.15);border:1px solid var(--teal);display:flex;align-items:center;justify-content:center;font-size:.65rem;color:var(--teal)">🔒</div>
+          <span style="font-size:.75rem;color:var(--muted2)">256-bit SSL encryption · PCI-DSS compliant · Your data is fully protected</span>
+        </div>
+      </div>
+
+      <!-- Step 5: Confirm -->
+      <div id="mstep5" class="form-step">
+        <div class="booking-success" id="booking-success" style="display:none">
+          <span class="success-icon">🎉</span>
+          <div class="success-title">Adventure Confirmed!</div>
+          <p class="success-sub">Your booking is confirmed. A detailed itinerary and confirmation email will arrive within 15 minutes. Our team will reach out 48 hours before departure.</p>
+          <div class="booking-ref" id="booking-ref">WN-2025-XXXX</div>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+            <button class="btn-fire" onclick="closeModal()">View My Trips</button>
+            <button class="btn-outline" onclick="closeModal()">Download Itinerary</button>
+          </div>
+        </div>
+        <div id="confirm-review">
+          <div class="mform-section">
+            <h4>Review & Confirm</h4>
+            <div class="booking-summary">
+              <div class="summary-row"><span class="summary-label">Booking for</span><span class="summary-val">Aryan Mehta + 1 Adult</span></div>
+              <div class="summary-row"><span class="summary-label">Destination</span><span class="summary-val" id="conf-dest">Spiti Valley Expedition</span></div>
+              <div class="summary-row"><span class="summary-label">Package</span><span class="summary-val">Comfortable · 7 Days</span></div>
+              <div class="summary-row"><span class="summary-label">Dates</span><span class="summary-val" id="conf-dates">Jun 15 – Jun 21, 2025</span></div>
+              <div class="summary-total"><span class="summary-total-label">Total Charged</span><span class="summary-total-val" id="conf-total">₹36,998</span></div>
+            </div>
+          </div>
+          <div class="check-group">
+            <label class="check-item">
+              <input type="checkbox" id="agree-terms"><div class="check-box"></div>
+              <span class="check-text" style="font-size:.83rem;color:var(--muted)">I agree to the <span style="color:var(--ember2)">Terms & Conditions</span> and <span style="color:var(--ember2)">Cancellation Policy</span></span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="agree-health"><div class="check-box"></div>
+              <span class="check-text" style="font-size:.83rem;color:var(--muted)">I confirm all travellers are fit for high-altitude trekking</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer" id="modal-footer">
+      <button class="modal-prev" id="modal-prev-btn" onclick="modalPrev()" style="visibility:hidden">← Back</button>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-size:.75rem;color:var(--muted2);font-family:'JetBrains Mono',monospace" id="modal-step-counter">Step 1 of 5</span>
+        <button class="modal-next" id="modal-next-btn" onclick="modalNext()">Continue <span>→</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WEATHER TICKER -->
+<div id="weather-bar">
+  <div class="ticker-track" id="ticker">
+    <div class="ticker-item"><span class="loc">Spiti Valley</span><span class="temp">8°C</span><span class="cond">⛅ Partly Cloudy</span></div>
+    <div class="ticker-item"><span class="loc">Manali</span><span class="temp">14°C</span><span class="cond">☀️ Clear Skies</span></div>
+    <div class="ticker-item"><span class="loc">Kasol</span><span class="temp">19°C</span><span class="cond">🌿 Perfect Season</span></div>
+    <div class="ticker-item"><span class="loc">Auli</span><span class="temp">-2°C</span><span class="cond">❄️ Heavy Snow</span></div>
+    <div class="ticker-item"><span class="loc">Tungnath</span><span class="temp">6°C</span><span class="cond">🌥️ Overcast</span></div>
+    <div class="ticker-item"><span class="loc">Leh</span><span class="temp">4°C</span><span class="cond">☀️ Sunny</span></div>
+    <div class="ticker-item"><span class="loc">Mukteshwar</span><span class="temp">12°C</span><span class="cond">🌸 Blooming</span></div>
+    <div class="ticker-item"><span class="loc">Chopta</span><span class="temp">5°C</span><span class="cond">🌨️ Light Snow</span></div>
+    <div class="ticker-item"><span class="loc">Ziro Valley</span><span class="temp">21°C</span><span class="cond">🌧️ Monsoon</span></div>
+    <div class="ticker-item"><span class="loc">Coorg</span><span class="temp">24°C</span><span class="cond">🌦️ Misty</span></div>
+    <!-- Duplicate for seamless loop -->
+    <div class="ticker-item"><span class="loc">Spiti Valley</span><span class="temp">8°C</span><span class="cond">⛅ Partly Cloudy</span></div>
+    <div class="ticker-item"><span class="loc">Manali</span><span class="temp">14°C</span><span class="cond">☀️ Clear Skies</span></div>
+    <div class="ticker-item"><span class="loc">Kasol</span><span class="temp">19°C</span><span class="cond">🌿 Perfect Season</span></div>
+    <div class="ticker-item"><span class="loc">Auli</span><span class="temp">-2°C</span><span class="cond">❄️ Heavy Snow</span></div>
+    <div class="ticker-item"><span class="loc">Tungnath</span><span class="temp">6°C</span><span class="cond">🌥️ Overcast</span></div>
+    <div class="ticker-item"><span class="loc">Leh</span><span class="temp">4°C</span><span class="cond">☀️ Sunny</span></div>
+    <div class="ticker-item"><span class="loc">Mukteshwar</span><span class="temp">12°C</span><span class="cond">🌸 Blooming</span></div>
+    <div class="ticker-item"><span class="loc">Chopta</span><span class="temp">5°C</span><span class="cond">🌨️ Light Snow</span></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">WanderNest</div>
+  <ul class="nav-links">
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#planner">AI Planner</a></li>
+    <li><a href="#map-section">Map</a></li>
+    <li><a href="#activities">Activities</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#calculator">Cost Calc</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-search-btn" onclick="openSearch()">🔍 Search</button>
+    <button class="nav-cta" onclick="openModal('Hero CTA')">Book Now ✦</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="background-image:url('https://images.unsplash.com/photo-1571833073850-c2198c67b97e?w=1920&q=85&fit=crop');background-size:cover;background-position:center top">
+  <div class="hero-canvas parallax-layer" id="hero-gradient" data-speed=".2"></div>
+  <div class="star-field" id="stars"></div>
+  <div class="aurora parallax-layer" data-speed=".15"></div>
+
+  <svg class="hero-mountains parallax-layer" data-speed=".08" viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="mg1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#0e2245"/><stop offset="100%" style="stop-color:#03080f"/></linearGradient>
+      <linearGradient id="mg2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#071428"/><stop offset="100%" style="stop-color:#03080f"/></linearGradient>
+      <linearGradient id="sunGlow" cx="50%" cy="0%" r="50%" fx="50%" fy="0%"><stop offset="0%" style="stop-color:rgba(255,85,32,.25)"/><stop offset="100%" style="stop-color:transparent"/></linearGradient>
+    </defs>
+    <ellipse cx="720" cy="50" rx="500" ry="100" fill="rgba(255,85,32,.08)"/>
+    <path d="M0,320 L60,240 L120,280 L190,190 L260,240 L330,160 L400,210 L470,140 L540,185 L620,110 L700,155 L770,80 L840,130 L910,90 L980,135 L1060,70 L1140,120 L1220,85 L1300,130 L1380,95 L1440,115 L1440,400 L0,400Z" fill="url(#mg1)" opacity=".6"/>
+    <path d="M770,80 L790,70 L810,85 M910,90 L930,78 L950,93 M1060,70 L1080,59 L1100,74" stroke="rgba(255,255,255,.22)" stroke-width="2" fill="none"/>
+    <path d="M0,340 L80,275 L160,305 L250,250 L340,285 L430,235 L520,268 L610,220 L700,255 L790,210 L880,240 L970,205 L1060,238 L1150,210 L1240,235 L1340,215 L1440,232 L1440,400 L0,400Z" fill="url(#mg2)" opacity=".85"/>
+    <path d="M0,370 L120,330 L260,355 L400,325 L540,350 L680,320 L820,345 L960,318 L1100,338 L1240,322 L1440,340 L1440,400 L0,400Z" fill="#03080f"/>
+    <path d="M0,380 L1440,380 L1440,400 L0,400Z" fill="#03080f"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="pulse"></span> AI-Powered · 200+ Hidden Destinations · India</div>
+    <h1 class="hero-title">
+      Discover the India
+      <em>Nobody's Found Yet</em>
+    </h1>
+    <p class="hero-sub">WanderNest uses AI to uncover India's most breathtaking hidden destinations — crafting bespoke itineraries for those who travel for stories, not stamps.</p>
+    <div class="hero-btns">
+      <a href="#planner" class="btn-fire">✦ Plan with AI</a>
+      <button class="btn-outline" onclick="openModal('Hero Explore')">Explore Packages</button>
+    </div>
+  </div>
+
+  <div class="hero-float-cards">
+    <div class="float-card">
+      <span class="float-num">200+</span><span class="float-lbl">Hidden Spots</span>
+    </div>
+    <div class="float-card">
+      <span class="float-num">48K</span><span class="float-lbl">Happy Trekkers</span>
+    </div>
+    <div class="float-card">
+      <span class="float-num">4.9★</span><span class="float-lbl">Avg Rating</span>
+    </div>
+    <div class="float-card">
+      <span class="float-num">AI</span><span class="float-lbl">Trip Planner</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-label">Scroll</span>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="dest-header reveal">
+    <div>
+      <div class="s-label">Popular Destinations</div>
+      <h2 class="s-title">Hidden Gems of the Himalayas</h2>
+    </div>
+    <p class="s-sub">Handpicked by our AI, validated by 48,000+ adventurers.</p>
+  </div>
+  <div class="dest-filters reveal">
+    <button class="filter-btn active" onclick="filterDest(this,'all')">All</button>
+    <button class="filter-btn" onclick="filterDest(this,'trek')">Trekking</button>
+    <button class="filter-btn" onclick="filterDest(this,'snow')">Snow & Ski</button>
+    <button class="filter-btn" onclick="filterDest(this,'river')">River & Valley</button>
+    <button class="filter-btn" onclick="filterDest(this,'bike')">Bike Trips</button>
+    <button class="filter-btn" onclick="filterDest(this,'offbeat')">Offbeat</button>
+  </div>
+  <div class="dest-grid" id="dest-grid">
+
+    <div class="dest-card reveal" data-cat="trek snow">
+      <div class="dest-img-wrap">
+        <img class="dest-photo" src="https://images.unsplash.com/photo-1626621331169-5f34be280ed9?w=700&q=80&fit=crop" alt="Tungnath Temple, Uttarakhand" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80&fit=crop'">
+        <div class="dest-overlay"></div>
+        <div class="dest-top-badges"><span class="dest-alt">3,680m ASL</span><span class="dest-season">May–Nov ✓</span></div>
+        <span class="dest-rating">★ 4.8</span>
+      </div>
+      <div class="dest-body">
+        <div class="dest-name">Tungnath</div>
+        <div class="dest-region">📍 Rudraprayag, Uttarakhand</div>
+        <div class="dest-tags"><span class="dest-tag">Trek</span><span class="dest-tag">Temple</span><span class="dest-tag">Snow Views</span></div>
+        <div class="dest-meta">
+          <div><div class="meta-k">Budget</div><div class="meta-v">₹5k–₹12k</div></div>
+          <div><div class="meta-k">Best Season</div><div class="meta-v">May – Nov</div></div>
+          <div><div class="meta-k">Activity</div><div class="meta-v">Trekking, Camp</div></div>
+          <div><div class="meta-k">Difficulty</div><div class="meta-v" style="color:var(--teal)">● Moderate</div></div>
+        </div>
+      </div>
+      <div class="dest-card-footer">
+        <button class="card-btn-book" onclick="openModal('Tungnath')">Book Trip</button>
+        <button class="card-btn-save" onclick="toggleSave(this)">♡</button>
+      </div>
+    </div>
+
+    <div class="dest-card reveal" style="transition-delay:.1s" data-cat="snow ski">
+      <div class="dest-img-wrap">
+        <img class="dest-photo" src="https://images.unsplash.com/photo-1551524559-8af4e6624178?w=700&q=80&fit=crop" alt="Auli Ski Resort, Uttarakhand" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1520116468816-95b69f847357?w=700&q=80&fit=crop'">
+        <div class="dest-overlay"></div>
+        <div class="dest-top-badges"><span class="dest-alt">2,519m ASL</span><span class="dest-season">Jan–Mar ❄️</span></div>
+        <span class="dest-rating">★ 4.9</span>
+      </div>
+      <div class="dest-body">
+        <div class="dest-name">Auli</div>
+        <div class="dest-region">📍 Chamoli, Uttarakhand</div>
+        <div class="dest-tags"><span class="dest-tag">Skiing</span><span class="dest-tag">Snow Trek</span><span class="dest-tag">Cable Car</span></div>
+        <div class="dest-meta">
+          <div><div class="meta-k">Budget</div><div class="meta-v">₹8k–₹20k</div></div>
+          <div><div class="meta-k">Best Season</div><div class="meta-v">Jan – Mar</div></div>
+          <div><div class="meta-k">Activity</div><div class="meta-v">Skiing, Gondola</div></div>
+          <div><div class="meta-k">Difficulty</div><div class="meta-v" style="color:var(--ember2)">● Moderate–Hard</div></div>
+        </div>
+      </div>
+      <div class="dest-card-footer">
+        <button class="card-btn-book" onclick="openModal('Auli')">Book Trip</button>
+        <button class="card-btn-save" onclick="toggleSave(this)">♡</button>
+      </div>
+    </div>
+
+    <div class="dest-card reveal" style="transition-delay:.2s" data-cat="trek offbeat">
+      <div class="dest-img-wrap">
+        <img class="dest-photo" src="https://images.unsplash.com/photo-1585016495481-91613b441c34?w=700&q=80&fit=crop" alt="Mukteshwar Hills, Uttarakhand" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80&fit=crop'">
+        <div class="dest-overlay"></div>
+        <div class="dest-top-badges"><span class="dest-alt">2,286m ASL</span><span class="dest-season">Mar–Jun 🌸</span></div>
+        <span class="dest-rating">★ 4.7</span>
+      </div>
+      <div class="dest-body">
+        <div class="dest-name">Mukteshwar</div>
+        <div class="dest-region">📍 Nainital, Uttarakhand</div>
+        <div class="dest-tags"><span class="dest-tag">Stargazing</span><span class="dest-tag">Orchards</span><span class="dest-tag">Rock Climb</span></div>
+        <div class="dest-meta">
+          <div><div class="meta-k">Budget</div><div class="meta-v">₹4k–₹10k</div></div>
+          <div><div class="meta-k">Best Season</div><div class="meta-v">Mar – Jun</div></div>
+          <div><div class="meta-k">Activity</div><div class="meta-v">Climb, Hike</div></div>
+          <div><div class="meta-k">Difficulty</div><div class="meta-v" style="color:var(--teal)">● Easy–Moderate</div></div>
+        </div>
+      </div>
+      <div class="dest-card-footer">
+        <button class="card-btn-book" onclick="openModal('Mukteshwar')">Book Trip</button>
+        <button class="card-btn-save" onclick="toggleSave(this)">♡</button>
+      </div>
+    </div>
+
+    <div class="dest-card reveal" style="transition-delay:.3s" data-cat="bike offbeat trek">
+      <div class="dest-img-wrap">
+        <img class="dest-photo" src="https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=700&q=80&fit=crop" alt="Spiti Valley, Himachal Pradesh" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=700&q=80&fit=crop'">
+        <div class="dest-overlay"></div>
+        <div class="dest-top-badges"><span class="dest-alt">3,800m+</span><span class="dest-season">Jun–Sep ☀️</span></div>
+        <span class="dest-rating">★ 5.0</span>
+      </div>
+      <div class="dest-body">
+        <div class="dest-name">Spiti Valley</div>
+        <div class="dest-region">📍 Lahaul & Spiti, Himachal</div>
+        <div class="dest-tags"><span class="dest-tag">Monasteries</span><span class="dest-tag">Bike Trip</span><span class="dest-tag">Stargazing</span></div>
+        <div class="dest-meta">
+          <div><div class="meta-k">Budget</div><div class="meta-v">₹15k–₹35k</div></div>
+          <div><div class="meta-k">Best Season</div><div class="meta-v">Jun – Sep</div></div>
+          <div><div class="meta-k">Activity</div><div class="meta-v">Biking, Camp</div></div>
+          <div><div class="meta-k">Difficulty</div><div class="meta-v" style="color:#ff5252">● Hard</div></div>
+        </div>
+      </div>
+      <div class="dest-card-footer">
+        <button class="card-btn-book" onclick="openModal('Spiti Valley')">Book Trip</button>
+        <button class="card-btn-save" onclick="toggleSave(this)">♡</button>
+      </div>
+    </div>
+
+    <div class="dest-card reveal" style="transition-delay:.4s" data-cat="river trek">
+      <div class="dest-img-wrap">
+        <img class="dest-photo" src="https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=700&q=80&fit=crop" alt="Kasol Parvati Valley" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80&fit=crop'">
+        <div class="dest-overlay"></div>
+        <div class="dest-top-badges"><span class="dest-alt">1,580m ASL</span><span class="dest-season">Oct–Jun 🌿</span></div>
+        <span class="dest-rating">★ 4.6</span>
+      </div>
+      <div class="dest-body">
+        <div class="dest-name">Kasol</div>
+        <div class="dest-region">📍 Kullu, Himachal Pradesh</div>
+        <div class="dest-tags"><span class="dest-tag">Riverside</span><span class="dest-tag">Backpacking</span><span class="dest-tag">Cafes</span></div>
+        <div class="dest-meta">
+          <div><div class="meta-k">Budget</div><div class="meta-v">₹3k–₹8k</div></div>
+          <div><div class="meta-k">Best Season</div><div class="meta-v">Oct – Jun</div></div>
+          <div><div class="meta-k">Activity</div><div class="meta-v">Trek, Camp</div></div>
+          <div><div class="meta-k">Difficulty</div><div class="meta-v" style="color:var(--teal)">● Easy</div></div>
+        </div>
+      </div>
+      <div class="dest-card-footer">
+        <button class="card-btn-book" onclick="openModal('Kasol')">Book Trip</button>
+        <button class="card-btn-save" onclick="toggleSave(this)">♡</button>
+      </div>
+    </div>
+
+    <div class="dest-card reveal" style="transition-delay:.5s" data-cat="offbeat trek river">
+      <div class="dest-img-wrap">
+        <img class="dest-photo" src="https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=700&q=80&fit=crop" alt="Ziro Valley Arunachal Pradesh" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1580237541049-2d715a09486e?w=700&q=80&fit=crop'">
+        <div class="dest-overlay"></div>
+        <div class="dest-top-badges"><span class="dest-alt">1,680m ASL</span><span class="dest-season">Sep–May 🌺</span></div>
+        <span class="dest-rating">★ 4.8</span>
+      </div>
+      <div class="dest-body">
+        <div class="dest-name">Ziro Valley</div>
+        <div class="dest-region">📍 Lower Subansiri, Arunachal Pradesh</div>
+        <div class="dest-tags"><span class="dest-tag">UNESCO</span><span class="dest-tag">Tribal Culture</span><span class="dest-tag">Music Fest</span></div>
+        <div class="dest-meta">
+          <div><div class="meta-k">Budget</div><div class="meta-v">₹10k–₹22k</div></div>
+          <div><div class="meta-k">Best Season</div><div class="meta-v">Sep – Nov</div></div>
+          <div><div class="meta-k">Activity</div><div class="meta-v">Village, Trek</div></div>
+          <div><div class="meta-k">Difficulty</div><div class="meta-v" style="color:var(--teal)">● Easy</div></div>
+        </div>
+      </div>
+      <div class="dest-card-footer">
+        <button class="card-btn-book" onclick="openModal('Ziro Valley')">Book Trip</button>
+        <button class="card-btn-save" onclick="toggleSave(this)">♡</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section id="map-section" style="background-image:linear-gradient(rgba(6,14,28,.95),rgba(6,14,28,.97)),url('https://images.unsplash.com/photo-1588392382834-a891154bca4d?w=1600&q=70&fit=crop');background-size:cover;background-position:center">
+  <div class="map-inner">
+    <div class="map-legend reveal-left">
+      <div class="s-label">Interactive Map</div>
+      <h2 class="s-title">Explore India's<br>Hidden Topography</h2>
+      <p class="s-sub" style="margin-bottom:24px">Click any location on the map or browse the list to discover altitude, climate, and trip stats.</p>
+      <div class="map-places" id="map-places">
+        <div class="map-place-item active" onclick="selectMapPlace(this,'Spiti Valley','HP','4,000m','Jun–Sep','Hard')">
+          <div class="map-place-dot"></div>
+          <div><div class="map-place-name">Spiti Valley</div><div class="map-place-state">Himachal Pradesh</div></div>
+          <div class="map-place-badge">4,000m</div>
+        </div>
+        <div class="map-place-item" onclick="selectMapPlace(this,'Leh–Ladakh','J&K','3,500m','Jun–Sep','Hard')">
+          <div class="map-place-dot"></div>
+          <div><div class="map-place-name">Leh–Ladakh</div><div class="map-place-state">Jammu & Kashmir</div></div>
+          <div class="map-place-badge">3,500m</div>
+        </div>
+        <div class="map-place-item" onclick="selectMapPlace(this,'Tungnath','Uttarakhand','3,680m','May–Nov','Moderate')">
+          <div class="map-place-dot"></div>
+          <div><div class="map-place-name">Tungnath</div><div class="map-place-state">Uttarakhand</div></div>
+          <div class="map-place-badge">3,680m</div>
+        </div>
+        <div class="map-place-item" onclick="selectMapPlace(this,'Auli','Uttarakhand','2,519m','Jan–Mar','Moderate')">
+          <div class="map-place-dot"></div>
+          <div><div class="map-place-name">Auli</div><div class="map-place-state">Uttarakhand</div></div>
+          <div class="map-place-badge">2,519m</div>
+        </div>
+        <div class="map-place-item" onclick="selectMapPlace(this,'Kasol','Himachal','1,580m','Oct–Jun','Easy')">
+          <div class="map-place-dot"></div>
+          <div><div class="map-place-name">Kasol</div><div class="map-place-state">Himachal Pradesh</div></div>
+          <div class="map-place-badge">1,580m</div>
+        </div>
+        <div class="map-place-item" onclick="selectMapPlace(this,'Dzukou Valley','Nagaland','2,452m','Jun–Sep','Moderate')">
+          <div class="map-place-dot"></div>
+          <div><div class="map-place-name">Dzukou Valley</div><div class="map-place-state">Nagaland</div></div>
+          <div class="map-place-badge">2,452m</div>
+        </div>
+        <div class="map-place-item" onclick="selectMapPlace(this,'Coorg','Karnataka','1,100m','Oct–Mar','Easy')">
+          <div class="map-place-dot"></div>
+          <div><div class="map-place-name">Coorg</div><div class="map-place-state">Karnataka</div></div>
+          <div class="map-place-badge">1,100m</div>
+        </div>
+        <div class="map-place-item" onclick="selectMapPlace(this,'Ziro Valley','Arunachal','1,680m','Sep–Nov','Easy')">
+          <div class="map-place-dot"></div>
+          <div><div class="map-place-name">Ziro Valley</div><div class="map-place-state">Arunachal Pradesh</div></div>
+          <div class="map-place-badge">1,680m</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="map-container" id="map-container">
+        <svg class="india-map-svg" viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg" id="india-svg">
+          <defs>
+            <linearGradient id="mapBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#0a1628"/>
+              <stop offset="100%" style="stop-color:#0d1e38"/>
+            </linearGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="3" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <rect width="600" height="700" fill="url(#mapBg)"/>
+          <!-- Grid lines -->
+          <line x1="0" y1="100" x2="600" y2="100" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+          <line x1="0" y1="200" x2="600" y2="200" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+          <line x1="0" y1="300" x2="600" y2="300" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+          <line x1="0" y1="400" x2="600" y2="400" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+          <line x1="0" y1="500" x2="600" y2="500" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+          <line x1="100" y1="0" x2="100" y2="700" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+          <line x1="200" y1="0" x2="200" y2="700" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+          <line x1="300" y1="0" x2="300" y2="700" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+          <line x1="400" y1="0" x2="400" y2="700" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+          <line x1="500" y1="0" x2="500" y2="700" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+          <!-- India outline - simplified -->
+          <path d="M180,30 L220,25 L270,30 L320,40 L370,55 L410,75 L430,100 L445,130 L450,160 L445,190 L440,210 L455,225 L465,250 L460,270 L450,285 L440,300 L435,320 L445,340 L450,360 L445,380 L430,400 L415,420 L395,440 L370,460 L345,480 L320,500 L300,520 L280,545 L265,570 L255,595 L248,620 L245,645 L242,660 L238,645 L232,620 L220,595 L205,565 L195,540 L185,515 L175,490 L165,465 L150,445 L130,430 L110,415 L95,395 L85,370 L80,345 L82,320 L90,300 L100,280 L105,260 L100,240 L95,220 L100,200 L110,180 L120,160 L125,140 L120,120 L125,100 L140,80 L155,60 L170,42 Z" fill="rgba(20,50,90,.5)" stroke="rgba(100,150,220,.25)" stroke-width="1.5"/>
+          <!-- Mountain range silhouette top -->
+          <path d="M150,45 L165,38 L180,44 L195,34 L210,40 L230,30 L250,38 L275,28 L300,36 L325,32 L350,40 L375,48" stroke="rgba(232,184,75,.3)" stroke-width="1.5" fill="none"/>
+          <!-- WanderNest destination dots -->
+          <!-- Spiti Valley HP -->
+          <circle cx="225" cy="115" r="10" fill="rgba(255,85,32,.2)" stroke="var(--ember)" stroke-width="1.5" class="map-dot" data-name="Spiti Valley" style="cursor:none" onclick="selectByDot('Spiti Valley','HP','4,000m','Jun–Sep','Hard')"/>
+          <circle cx="225" cy="115" r="5" fill="var(--ember)" filter="url(#glow)"/>
+          <text x="238" y="119" fill="rgba(228,236,245,.8)" font-size="9" font-family="JetBrains Mono, monospace">Spiti</text>
+          <!-- Ladakh -->
+          <circle cx="188" cy="72" r="10" fill="rgba(0,201,177,.2)" stroke="var(--teal)" stroke-width="1.5" class="map-dot" style="cursor:none" onclick="selectByDot('Leh–Ladakh','J&K','3,500m','Jun–Sep','Hard')"/>
+          <circle cx="188" cy="72" r="5" fill="var(--teal)" filter="url(#glow)"/>
+          <text x="200" y="76" fill="rgba(228,236,245,.8)" font-size="9" font-family="JetBrains Mono, monospace">Leh</text>
+          <!-- Kasol -->
+          <circle cx="210" cy="148" r="9" fill="rgba(255,85,32,.2)" stroke="var(--ember)" stroke-width="1.5" class="map-dot" style="cursor:none" onclick="selectByDot('Kasol','Himachal','1,580m','Oct–Jun','Easy')"/>
+          <circle cx="210" cy="148" r="4" fill="var(--ember)" filter="url(#glow)"/>
+          <text x="222" y="152" fill="rgba(228,236,245,.8)" font-size="9" font-family="JetBrains Mono, monospace">Kasol</text>
+          <!-- Auli/Tungnath Uttarakhand -->
+          <circle cx="295" cy="155" r="9" fill="rgba(232,184,75,.2)" stroke="var(--gold)" stroke-width="1.5" class="map-dot" style="cursor:none" onclick="selectByDot('Tungnath','Uttarakhand','3,680m','May–Nov','Moderate')"/>
+          <circle cx="295" cy="155" r="4" fill="var(--gold)" filter="url(#glow)"/>
+          <text x="307" y="159" fill="rgba(228,236,245,.8)" font-size="9" font-family="JetBrains Mono, monospace">Tungnath</text>
+          <!-- Mukteshwar -->
+          <circle cx="315" cy="185" r="8" fill="rgba(255,85,32,.2)" stroke="var(--ember)" stroke-width="1.5" class="map-dot" style="cursor:none" onclick="selectByDot('Mukteshwar','Uttarakhand','2,286m','Mar–Jun','Easy-Mod')"/>
+          <circle cx="315" cy="185" r="4" fill="var(--ember)" filter="url(#glow)"/>
+          <text x="327" y="189" fill="rgba(228,236,245,.8)" font-size="9" font-family="JetBrains Mono, monospace">Mukteshwar</text>
+          <!-- Coorg -->
+          <circle cx="285" cy="530" r="9" fill="rgba(0,201,177,.2)" stroke="var(--teal)" stroke-width="1.5" class="map-dot" style="cursor:none" onclick="selectByDot('Coorg','Karnataka','1,100m','Oct–Mar','Easy')"/>
+          <circle cx="285" cy="530" r="4" fill="var(--teal)" filter="url(#glow)"/>
+          <text x="297" y="534" fill="rgba(228,236,245,.8)" font-size="9" font-family="JetBrains Mono, monospace">Coorg</text>
+          <!-- Dzukou/Ziro NE -->
+          <circle cx="462" cy="210" r="9" fill="rgba(232,184,75,.2)" stroke="var(--gold)" stroke-width="1.5" class="map-dot" style="cursor:none" onclick="selectByDot('Dzukou Valley','Nagaland','2,452m','Jun–Sep','Moderate')"/>
+          <circle cx="462" cy="210" r="4" fill="var(--gold)" filter="url(#glow)"/>
+          <text x="420" y="205" fill="rgba(228,236,245,.8)" font-size="9" font-family="JetBrains Mono, monospace">Dzukou</text>
+          <!-- Ziro -->
+          <circle cx="445" cy="180" r="8" fill="rgba(255,85,32,.2)" stroke="var(--ember)" stroke-width="1.5" class="map-dot" style="cursor:none" onclick="selectByDot('Ziro Valley','Arunachal','1,680m','Sep–Nov','Easy')"/>
+          <circle cx="445" cy="180" r="4" fill="var(--ember)" filter="url(#glow)"/>
+          <text x="403" y="175" fill="rgba(228,236,245,.8)" font-size="9" font-family="JetBrains Mono, monospace">Ziro</text>
+          <!-- Compass -->
+          <circle cx="548" cy="652" r="28" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+          <text x="548" y="636" text-anchor="middle" fill="rgba(232,184,75,.8)" font-size="10" font-family="JetBrains Mono" font-weight="700">N</text>
+          <text x="548" y="672" text-anchor="middle" fill="rgba(228,236,245,.4)" font-size="9" font-family="JetBrains Mono">S</text>
+          <text x="530" y="656" text-anchor="middle" fill="rgba(228,236,245,.4)" font-size="9" font-family="JetBrains Mono">W</text>
+          <text x="566" y="656" text-anchor="middle" fill="rgba(228,236,245,.4)" font-size="9" font-family="JetBrains Mono">E</text>
+          <line x1="548" y1="630" x2="548" y2="642" stroke="var(--gold)" stroke-width="1.5"/>
+          <!-- Legend -->
+          <rect x="20" y="635" width="130" height="52" rx="8" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)"/>
+          <circle cx="36" cy="650" r="4" fill="var(--ember)"/><text x="46" y="654" fill="var(--muted)" font-size="8" font-family="JetBrains Mono">Himalayan</text>
+          <circle cx="36" cy="666" r="4" fill="var(--teal)"/><text x="46" y="670" fill="var(--muted)" font-size="8" font-family="JetBrains Mono">Southern</text>
+          <circle cx="36" cy="680" r="4" fill="var(--gold)"/><text x="46" y="684" fill="var(--muted)" font-size="8" font-family="JetBrains Mono">Northeast</text>
+        </svg>
+        <!-- Map tooltip -->
+        <div class="map-tooltip" id="map-tooltip">
+          <div class="map-tt-name" id="tt-name">Spiti Valley</div>
+          <div class="map-tt-row"><span>State</span><span id="tt-state">Himachal Pradesh</span></div>
+          <div class="map-tt-row"><span>Altitude</span><span id="tt-alt">4,000m</span></div>
+          <div class="map-tt-row"><span>Best Season</span><span id="tt-season">Jun–Sep</span></div>
+          <div class="map-tt-row"><span>Difficulty</span><span id="tt-diff">Hard</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI PLANNER -->
+<section id="planner" style="background-image:linear-gradient(135deg,rgba(6,14,28,.96) 0%,rgba(14,31,60,.95) 100%),url('https://images.unsplash.com/photo-1551524164-687a55dd1126?w=1600&q=70&fit=crop');background-size:cover;background-position:center">
+  <div class="planner-grid">
+    <div class="reveal-left">
+      <div class="s-label">AI Trip Planner</div>
+      <h2 class="s-title">Tell Us Your Dream.<br>We'll Build the Route.</h2>
+      <p class="s-sub" style="margin-bottom:40px">Our AI analyses 200+ hidden destinations, 48,000+ traveller reviews, and real-time weather to craft your perfect personalised itinerary in seconds.</p>
+
+      <div class="planner-form">
+        <!-- Step indicator -->
+        <div class="step-indicator">
+          <div class="step-dot-wrap"><div class="s-dot active" id="pd1">1</div></div>
+          <div style="flex:1;display:flex;flex-direction:column">
+            <div class="s-line"><div class="s-line-fill" id="sl1"></div></div>
+          </div>
+          <div class="step-dot-wrap"><div class="s-dot" id="pd2">2</div></div>
+          <div style="flex:1;display:flex;flex-direction:column">
+            <div class="s-line"><div class="s-line-fill" id="sl2"></div></div>
+          </div>
+          <div class="step-dot-wrap"><div class="s-dot" id="pd3">3</div></div>
+          <div style="flex:1;display:flex;flex-direction:column">
+            <div class="s-line"><div class="s-line-fill" id="sl3"></div></div>
+          </div>
+          <div class="step-dot-wrap"><div class="s-dot" id="pd4">4</div></div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="form-step active" id="ps1">
+          <div class="fg">
+            <label class="fl">💰 Budget Range</label>
+            <div class="pills" id="pp-budget">
+              <button class="pill active" onclick="selPlanPill(this,'pp-budget')">Under ₹10K</button>
+              <button class="pill" onclick="selPlanPill(this,'pp-budget')">₹10K–₹25K</button>
+              <button class="pill" onclick="selPlanPill(this,'pp-budget')">₹25K–₹50K</button>
+              <button class="pill" onclick="selPlanPill(this,'pp-budget')">₹50K+</button>
+            </div>
+          </div>
+          <div class="fg">
+            <label class="fl">📅 Trip Duration: <span id="dur-val" style="color:var(--ember2)">7 days</span></label>
+            <div class="range-track">
+              <input type="range" min="2" max="21" value="7" oninput="document.getElementById('dur-val').textContent=this.value+' days'">
+            </div>
+            <div class="range-vals"><span class="range-val">2 days</span><span class="range-val">21 days</span></div>
+          </div>
+          <div class="form-nav">
+            <span class="form-step-count">Step 1 of 4</span>
+            <button class="btn-next" onclick="planNext(1)">Next <span>→</span></button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="form-step" id="ps2">
+          <div class="fg">
+            <label class="fl">⚡ Adventure Level</label>
+            <div class="pills" id="pp-adv">
+              <button class="pill" onclick="selPlanPill(this,'pp-adv')">Chill 🌿</button>
+              <button class="pill active" onclick="selPlanPill(this,'pp-adv')">Moderate 🏔️</button>
+              <button class="pill" onclick="selPlanPill(this,'pp-adv')">Hard Core 🧗</button>
+              <button class="pill" onclick="selPlanPill(this,'pp-adv')">Extreme ⚡</button>
+            </div>
+          </div>
+          <div class="fg">
+            <label class="fl">🌤️ Preferred Weather</label>
+            <div class="pills" id="pp-wx">
+              <button class="pill active" onclick="selPlanPill(this,'pp-wx')">Cool & Crisp</button>
+              <button class="pill" onclick="selPlanPill(this,'pp-wx')">Snowfall ❄️</button>
+              <button class="pill" onclick="selPlanPill(this,'pp-wx')">Monsoon Mist 🌧️</button>
+              <button class="pill" onclick="selPlanPill(this,'pp-wx')">Sunny ☀️</button>
+            </div>
+          </div>
+          <div class="form-nav">
+            <button class="btn-prev" onclick="planPrev(2)">← Back</button>
+            <button class="btn-next" onclick="planNext(2)">Next <span>→</span></button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="form-step" id="ps3">
+          <div class="fg">
+            <label class="fl">🎯 Trip Type (multi-select)</label>
+            <div class="pills" id="pp-type">
+              <button class="pill multi" onclick="toggleMultiPill(this)">Solo Journey</button>
+              <button class="pill multi active" onclick="toggleMultiPill(this)">Couple</button>
+              <button class="pill multi" onclick="toggleMultiPill(this)">Group</button>
+              <button class="pill multi" onclick="toggleMultiPill(this)">Family</button>
+              <button class="pill multi" onclick="toggleMultiPill(this)">Corporate</button>
+            </div>
+          </div>
+          <div class="fg">
+            <label class="fl">🏔️ Interests (multi-select)</label>
+            <div class="pills">
+              <button class="pill multi active" onclick="toggleMultiPill(this)">Trekking</button>
+              <button class="pill multi" onclick="toggleMultiPill(this)">Photography</button>
+              <button class="pill multi" onclick="toggleMultiPill(this)">Culture</button>
+              <button class="pill multi active" onclick="toggleMultiPill(this)">Camping</button>
+              <button class="pill multi" onclick="toggleMultiPill(this)">Biking</button>
+              <button class="pill multi" onclick="toggleMultiPill(this)">Stargazing</button>
+              <button class="pill multi" onclick="toggleMultiPill(this)">Food</button>
+            </div>
+          </div>
+          <div class="form-nav">
+            <button class="btn-prev" onclick="planPrev(3)">← Back</button>
+            <button class="btn-next" onclick="planNext(3)">Generate Plan <span>✦</span></button>
+          </div>
+        </div>
+
+        <!-- Step 4 (result) -->
+        <div class="form-step" id="ps4">
+          <div style="text-align:center;padding:20px 0 28px">
+            <div style="font-size:2.5rem;margin-bottom:12px" id="plan-anim">⏳</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--teal)" id="plan-status">Analysing 200+ destinations…</div>
+          </div>
+          <div id="plan-output" style="display:none">
+            <div style="background:rgba(0,201,177,.07);border:1px solid rgba(0,201,177,.2);border-radius:14px;padding:16px;margin-bottom:18px">
+              <div style="font-size:.68rem;color:var(--teal);font-family:'JetBrains Mono',monospace;letter-spacing:.1em;margin-bottom:6px">✦ AI RECOMMENDATION</div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;margin-bottom:6px">Spiti Valley × Chandratal</div>
+              <div style="font-size:.8rem;color:var(--muted);line-height:1.7">7-day moderate circuit through ancient monasteries, world's highest villages, and a glacial lake that reflects the Milky Way.</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px">
+              <div style="background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;color:var(--gold)">₹22K</div>
+                <div style="font-size:.65rem;color:var(--muted2);text-transform:uppercase;letter-spacing:.08em;margin-top:3px">Est. Cost</div>
+              </div>
+              <div style="background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;color:var(--teal)">96%</div>
+                <div style="font-size:.65rem;color:var(--muted2);text-transform:uppercase;letter-spacing:.08em;margin-top:3px">AI Match</div>
+              </div>
+              <div style="background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;color:var(--ember2)">Jul</div>
+                <div style="font-size:.65rem;color:var(--muted2);text-transform:uppercase;letter-spacing:.08em;margin-top:3px">Ideal Month</div>
+              </div>
+            </div>
+            <button class="btn-fire" style="width:100%;justify-content:center" onclick="openModal('AI Planner')">Book This Itinerary ✦</button>
+          </div>
+          <div class="form-nav" style="border-top:none;margin-top:0;padding-top:0">
+            <button class="btn-prev" onclick="planPrev(4)">← Redo</button>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal-right">
+      <div class="ai-result">
+        <div class="ai-thinking">
+          <div class="ai-icon">🧠</div>
+          <div>
+            <div style="font-weight:600;font-size:.9rem;margin-bottom:2px">WanderNest AI</div>
+            <div class="ai-status">● Live · Analysing your preferences</div>
+          </div>
+        </div>
+        <div class="ai-result-title">Sample AI Itinerary:<br>Spiti Valley, 7 Days</div>
+        <div class="ai-result-sub">A moderate-difficulty Himalayan circuit designed for couples who love photography and camping under the stars.</div>
+        <div class="itinerary-days">
+          <div class="itin-day">
+            <div class="day-marker"><div class="day-circle">D1</div><div class="day-line"></div></div>
+            <div class="day-content"><div class="day-title">Shimla → Narkanda → Nako</div><div class="day-desc">Scenic drive through apple orchards. First taste of Kinnauri culture. Stay at riverside homestay.</div></div>
+          </div>
+          <div class="itin-day">
+            <div class="day-marker"><div class="day-circle">D2</div><div class="day-line"></div></div>
+            <div class="day-content"><div class="day-title">Acclimatisation Day — Nako Lake</div><div class="day-desc">High-altitude lake walk, Nako Monastery. Light hike, altitude adjustment. Stargazing at 3,600m.</div></div>
+          </div>
+          <div class="itin-day">
+            <div class="day-marker"><div class="day-circle">D3</div><div class="day-line"></div></div>
+            <div class="day-content"><div class="day-title">Tabo → Dhankar → Pin Valley</div><div class="day-desc">1,000-year-old Tabo cave monastery. Optional Pin Valley snow leopard trek (3–4h).</div></div>
+          </div>
+          <div class="itin-day">
+            <div class="day-marker"><div class="day-circle">D4</div><div class="day-line"></div></div>
+            <div class="day-content"><div class="day-title">Kaza Base Camp</div><div class="day-desc">Explore Kaza market. Ascend Key Monastery (4,166m). Photography golden hour with Milky Way.</div></div>
+          </div>
+          <div class="itin-day">
+            <div class="day-marker"><div class="day-circle">D5</div><div class="day-line"></div></div>
+            <div class="day-content"><div class="day-title">Kibber — Highest Village</div><div class="day-desc">World's highest motorable village (4,205m). Himalayan ibex spotting. Wild camping by glacial stream.</div></div>
+          </div>
+          <div class="itin-day">
+            <div class="day-marker"><div class="day-circle">D6</div><div class="day-line"></div></div>
+            <div class="day-content"><div class="day-title">Chandratal Lake — The Crown</div><div class="day-desc">Half-moon glacial lake at 4,300m. Sunset hues reflect off turquoise water. Luxury tent camp overnight.</div></div>
+          </div>
+          <div class="itin-day">
+            <div class="day-marker"><div class="day-circle">D7</div></div>
+            <div class="day-content"><div class="day-title">Manali Descent</div><div class="day-desc">Rohtang Pass crossing. Return to Manali for celebration dinner. Flight or train home.</div></div>
+          </div>
+        </div>
+        <div class="ai-insights-grid">
+          <div class="ai-insight-card"><div class="ai-insight-label">Est. Total Cost</div><div class="ai-insight-val" style="color:var(--gold)">₹22,000–₹28,000</div></div>
+          <div class="ai-insight-card"><div class="ai-insight-label">Best Month</div><div class="ai-insight-val" style="color:var(--teal)">July & August</div></div>
+          <div class="ai-insight-card"><div class="ai-insight-label">Altitude Risk</div><div class="ai-insight-val" style="color:var(--ember2)">Acclimatise D1–2</div></div>
+          <div class="ai-insight-card"><div class="ai-insight-label">AI Match Score</div><div class="ai-insight-val" style="color:var(--gold2)">96% ✦</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section id="activities">
+  <div class="activities-header">
+    <div class="reveal">
+      <div class="s-label">Adventure Activities</div>
+      <h2 class="s-title">Experiences That Redefine What Travel Means</h2>
+    </div>
+    <p class="s-sub reveal">From adrenaline-charged vertical faces to silent glacier valleys — choose your brand of extraordinary.</p>
+  </div>
+  <div class="act-list">
+    <div class="act-card reveal" style="background-image:linear-gradient(rgba(3,8,15,.72),rgba(3,8,15,.85)),url('https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&q=75&fit=crop');background-size:cover;background-position:center">
+      <div class="act-icon-wrap" style="background:rgba(255,85,32,.2)">🥾</div>
+      <div class="act-name">Trekking</div>
+      <div class="act-desc">Ancient trails through rhododendron forests, glacial moraines, and sacred summits. 80+ curated routes from 1,500m to 5,000m.</div>
+      <div class="act-stat">80+ routes · Beginner to Expert</div>
+    </div>
+    <div class="act-card reveal" style="transition-delay:.1s;background-image:linear-gradient(rgba(3,8,15,.72),rgba(3,8,15,.85)),url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=75&fit=crop');background-size:cover;background-position:center">
+      <div class="act-icon-wrap" style="background:rgba(0,201,177,.2)">⛺</div>
+      <div class="act-name">Wild Camping</div>
+      <div class="act-desc">Sleep under 10,000 stars on high-altitude meadows, volcanic lakesides, and hidden jungle clearings. Unforgettable silence.</div>
+      <div class="act-stat">45+ camp sites · All seasons</div>
+    </div>
+    <div class="act-card reveal" style="transition-delay:.2s;background-image:linear-gradient(rgba(3,8,15,.72),rgba(3,8,15,.85)),url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=75&fit=crop');background-size:cover;background-position:center">
+      <div class="act-icon-wrap" style="background:rgba(232,184,75,.2)">🚣</div>
+      <div class="act-name">River Rafting</div>
+      <div class="act-desc">Navigate Grade III–V rapids on the Beas, Ganga, and Zanskar rivers. Pure white-knuckle river magic with expert guides.</div>
+      <div class="act-stat">Grade III–V · 12+ rivers</div>
+    </div>
+    <div class="act-card reveal" style="transition-delay:.3s;background-image:linear-gradient(rgba(3,8,15,.72),rgba(3,8,15,.85)),url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=75&fit=crop');background-size:cover;background-position:center">
+      <div class="act-icon-wrap" style="background:rgba(168,218,220,.2)">🏍️</div>
+      <div class="act-name">Himalayan Rides</div>
+      <div class="act-desc">Conquer Manali–Leh, the Spiti Circuit, and the world's highest motorable passes. Royal Enfield or self-guided.</div>
+      <div class="act-stat">Manali–Leh · Spiti Loop · Ladakh</div>
+    </div>
+    <div class="act-card reveal" style="transition-delay:.4s;background-image:linear-gradient(rgba(3,8,15,.72),rgba(3,8,15,.85)),url('https://images.unsplash.com/photo-1520116468816-95b69f847357?w=600&q=75&fit=crop');background-size:cover;background-position:center">
+      <div class="act-icon-wrap" style="background:rgba(255,85,32,.2)">🎿</div>
+      <div class="act-name">Snow Adventures</div>
+      <div class="act-desc">Ski at Auli, snowshoe through Kedarkantha, ice-climb in Gangotri. Feel the Himalayan winter like never before.</div>
+      <div class="act-stat">Auli · Kedarkantha · Gangotri</div>
+    </div>
+    <div class="act-card reveal" style="transition-delay:.5s;background-image:linear-gradient(rgba(3,8,15,.72),rgba(3,8,15,.85)),url('https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=600&q=75&fit=crop');background-size:cover;background-position:center">
+      <div class="act-icon-wrap" style="background:rgba(0,201,177,.2)">🔭</div>
+      <div class="act-name">Stargazing</div>
+      <div class="act-desc">India's darkest skies. Join our expert astronomers at Spiti (SQM 22.5), Ladakh, and Chopta for Milky Way nights.</div>
+      <div class="act-stat">SQM 22.5 · 0% light pollution</div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div style="text-align:center" class="reveal">
+    <div class="s-label" style="justify-content:center">Budget Packages</div>
+    <h2 class="s-title">Every Wanderer Finds Their Way</h2>
+    <p class="s-sub" style="margin:0 auto">Three tiers. Infinite memories.</p>
+  </div>
+  <div class="pkg-grid">
+    <div class="pkg-card pkg-backpacker reveal" style="background-image:linear-gradient(rgba(6,14,28,.88),rgba(6,14,28,.92)),url('https://images.unsplash.com/photo-1501854140801-50d01698950b?w=700&q=70&fit=crop');background-size:cover;background-position:center">
+      <span class="pkg-icon">🎒</span>
+      <div class="pkg-name">Backpacker</div>
+      <div class="pkg-tagline">Raw, real, ridiculously fun</div>
+      <div class="pkg-price">₹6,999</div>
+      <div class="pkg-per">per person · 5 days</div>
+      <ul class="pkg-features">
+        <li>Hostel & dorm stays</li>
+        <li>Shared buses & jeeps</li>
+        <li>Self-guided trek maps & app</li>
+        <li>2 guided activity sessions</li>
+        <li>WanderNest community access</li>
+        <li>24/7 AI assistant</li>
+      </ul>
+      <button class="pkg-cta ghost" onclick="openModal('Backpacker')">Choose Backpacker →</button>
+    </div>
+    <div class="pkg-card pkg-comfortable featured reveal" style="transition-delay:.15s;background-image:linear-gradient(rgba(6,14,28,.82),rgba(6,14,28,.88)),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&q=70&fit=crop');background-size:cover;background-position:center">
+      <div class="pkg-label">Most Popular</div>
+      <span class="pkg-icon">🏕️</span>
+      <div class="pkg-name">Comfortable</div>
+      <div class="pkg-tagline">Adventure with a soft landing</div>
+      <div class="pkg-price">₹18,499</div>
+      <div class="pkg-per">per person · 7 days</div>
+      <ul class="pkg-features">
+        <li>Boutique guesthouses & eco-lodges</li>
+        <li>Private cab transfers throughout</li>
+        <li>Expert local guide (full 7 days)</li>
+        <li>All meals included (21 meals)</li>
+        <li>4 premium activity experiences</li>
+        <li>24/7 concierge + AI assistant</li>
+        <li>Complimentary equipment rental</li>
+      </ul>
+      <button class="pkg-cta solid" onclick="openModal('Comfortable')">Book Comfortable ✦</button>
+    </div>
+    <div class="pkg-card pkg-luxury reveal" style="transition-delay:.3s;background-image:linear-gradient(rgba(6,14,28,.84),rgba(6,14,28,.9)),url('https://images.unsplash.com/photo-1455156218388-5e61b526818b?w=700&q=70&fit=crop');background-size:cover;background-position:center">
+      <span class="pkg-icon">🏔️</span>
+      <div class="pkg-name">Luxury</div>
+      <div class="pkg-tagline">The Himalayas, elevated</div>
+      <div class="pkg-price">₹52,999</div>
+      <div class="pkg-per">per person · 10 days</div>
+      <ul class="pkg-features">
+        <li>Premium resorts & luxury tented camps</li>
+        <li>Helicopter transfers available</li>
+        <li>Personal concierge & dedicated guide</li>
+        <li>Gourmet Himalayan cuisine (all meals)</li>
+        <li>Unlimited curated experiences</li>
+        <li>Spa, wellness & photography sessions</li>
+        <li>Private stargazing setup nightly</li>
+      </ul>
+      <button class="pkg-cta ghost" onclick="openModal('Luxury')">Choose Luxury →</button>
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET CALCULATOR -->
+<section id="calculator" style="background-image:linear-gradient(rgba(6,14,28,.94),rgba(6,14,28,.96)),url('https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=1600&q=70&fit=crop');background-size:cover;background-position:center">
+  <div class="calc-inner">
+    <div class="reveal-left">
+      <div class="s-label">Trip Cost Calculator</div>
+      <h2 class="s-title">Know Your Number<br>Before You Go</h2>
+      <p class="s-sub" style="margin-bottom:36px">Adjust the sliders to estimate your complete trip cost — no surprises.</p>
+      <div class="calc-form">
+        <div class="fg">
+          <label class="fl">👥 Number of Travellers: <span id="cv-pax" style="color:var(--ember2)">2</span></label>
+          <div class="range-track"><input type="range" min="1" max="15" value="2" id="calc-pax" oninput="calcCost()"></div>
+        </div>
+        <div class="fg">
+          <label class="fl">📅 Duration: <span id="cv-days" style="color:var(--ember2)">7 days</span></label>
+          <div class="range-track"><input type="range" min="2" max="21" value="7" id="calc-days" oninput="calcCost()"></div>
+        </div>
+        <div class="fg">
+          <label class="fl">🏨 Accommodation Level</label>
+          <div class="pills" id="calc-acc">
+            <button class="pill" onclick="selCalcPill(this,'calc-acc');calcCost()">Budget</button>
+            <button class="pill active" onclick="selCalcPill(this,'calc-acc');calcCost()">Mid-range</button>
+            <button class="pill" onclick="selCalcPill(this,'calc-acc');calcCost()">Luxury</button>
+          </div>
+        </div>
+        <div class="fg">
+          <label class="fl">🚗 Transport Mode</label>
+          <div class="pills" id="calc-trans">
+            <button class="pill active" onclick="selCalcPill(this,'calc-trans');calcCost()">Shared</button>
+            <button class="pill" onclick="selCalcPill(this,'calc-trans');calcCost()">Private Cab</button>
+            <button class="pill" onclick="selCalcPill(this,'calc-trans');calcCost()">Self-drive</button>
+            <button class="pill" onclick="selCalcPill(this,'calc-trans');calcCost()">Helicopter</button>
+          </div>
+        </div>
+        <div class="fg">
+          <label class="fl">🍽️ Meal Preference</label>
+          <div class="pills" id="calc-food">
+            <button class="pill" onclick="selCalcPill(this,'calc-food');calcCost()">Local Dhabas</button>
+            <button class="pill active" onclick="selCalcPill(this,'calc-food');calcCost()">Guesthouse Meals</button>
+            <button class="pill" onclick="selCalcPill(this,'calc-food');calcCost()">Gourmet</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="calc-result">
+        <div class="s-label" style="margin-bottom:10px">Live Estimate</div>
+        <div class="cost-total" style="margin-bottom:20px">
+          <span class="cost-total-label">Total Trip Cost</span>
+          <span class="cost-total-val" id="total-cost">₹42,000</span>
+        </div>
+        <div class="cost-bar-wrap" id="cost-bars">
+          <div class="cost-bar-item">
+            <span class="cost-bar-label">Accommodation</span>
+            <div class="cost-bar-track"><div class="cost-bar-fill" id="bar-acc" style="width:40%;background:linear-gradient(90deg,var(--ember),var(--gold))"></div></div>
+            <span class="cost-bar-pct" id="pct-acc">40%</span>
+          </div>
+          <div class="cost-bar-item">
+            <span class="cost-bar-label">Transport</span>
+            <div class="cost-bar-track"><div class="cost-bar-fill" id="bar-trans" style="width:28%;background:linear-gradient(90deg,var(--teal),var(--ice))"></div></div>
+            <span class="cost-bar-pct" id="pct-trans">28%</span>
+          </div>
+          <div class="cost-bar-item">
+            <span class="cost-bar-label">Food</span>
+            <div class="cost-bar-track"><div class="cost-bar-fill" id="bar-food" style="width:18%;background:linear-gradient(90deg,var(--gold),var(--ember2))"></div></div>
+            <span class="cost-bar-pct" id="pct-food">18%</span>
+          </div>
+          <div class="cost-bar-item">
+            <span class="cost-bar-label">Activities</span>
+            <div class="cost-bar-track"><div class="cost-bar-fill" id="bar-act" style="width:14%;background:linear-gradient(90deg,#a040ff,var(--teal))"></div></div>
+            <span class="cost-bar-pct" id="pct-act">14%</span>
+          </div>
+        </div>
+        <div class="cost-breakdown" id="cost-breakdown">
+          <div class="cost-row"><span class="cost-label">🏨 Accommodation</span><span class="cost-val" id="c-acc">₹16,800</span></div>
+          <div class="cost-row"><span class="cost-label">🚗 Transport</span><span class="cost-val" id="c-trans">₹11,760</span></div>
+          <div class="cost-row"><span class="cost-label">🍽️ Food & Dining</span><span class="cost-val" id="c-food">₹7,560</span></div>
+          <div class="cost-row"><span class="cost-label">🎯 Activities & Permits</span><span class="cost-val" id="c-act">₹5,880</span></div>
+        </div>
+        <p class="cost-note">* Estimates based on 2025 avg prices. Includes taxes. Does not include flights to base city. Add 10–15% buffer for personal expenses.</p>
+        <button class="btn-fire" style="width:100%;justify-content:center;margin-top:20px" onclick="openModal('Calculator')">Book at This Budget ✦</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <div class="s-label">Travel Gallery</div>
+    <h2 class="s-title">Frames from the Highlands</h2>
+    <p class="s-sub">Every photograph is a fragment of a story waiting to become yours.</p>
+  </div>
+  <div class="gallery-mosaic reveal">
+    <div class="gal-item">
+      <img class="gal-scene" src="https://images.unsplash.com/photo-1562768114-ce2c36d7e362?w=1200&q=85&fit=crop" alt="Chandratal Lake Spiti Valley" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=1200&q=85&fit=crop'">
+      <div class="gal-overlay"><div class="gal-caption">Chandratal Lake · Spiti Valley, 4,300m</div></div>
+    </div>
+    <div class="gal-item">
+      <img class="gal-scene" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=85&fit=crop" alt="Golden hour Himalayan mountains" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=85&fit=crop'">
+      <div class="gal-overlay"><div class="gal-caption">Golden Hour · Rohtang Pass, Himachal</div></div>
+    </div>
+    <div class="gal-item">
+      <img class="gal-scene" src="https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=800&q=85&fit=crop" alt="Parvati River Kasol valley" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=800&q=85&fit=crop'">
+      <div class="gal-overlay"><div class="gal-caption">Parvati River · Kasol, Himachal</div></div>
+    </div>
+    <div class="gal-item">
+      <img class="gal-scene" src="https://images.unsplash.com/photo-1585016495481-91613b441c34?w=1200&q=85&fit=crop" alt="Sunrise Himalayan panorama Triund" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=85&fit=crop'">
+      <div class="gal-overlay"><div class="gal-caption">Sunrise Panorama · Triund Ridge, Dharamshala</div></div>
+    </div>
+    <div class="gal-item">
+      <img class="gal-scene" src="https://images.unsplash.com/photo-1523978591478-c753949ff840?w=800&q=85&fit=crop" alt="Camping under stars Himalayan meadows" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=800&q=85&fit=crop'">
+      <div class="gal-overlay"><div class="gal-caption">Starcamp · Kedarnath Meadows, Uttarakhand</div></div>
+    </div>
+    <div class="gal-item">
+      <img class="gal-scene" src="https://images.unsplash.com/photo-1598977745193-9131855d56d0?w=900&q=85&fit=crop" alt="Key Monastery Spiti Valley" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1551524164-687a55dd1126?w=900&q=85&fit=crop'">
+      <div class="gal-overlay"><div class="gal-caption">Key Monastery at Dusk · Spiti, 4,166m</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="background-image:linear-gradient(rgba(6,14,28,.93),rgba(12,30,56,.96)),url('https://images.unsplash.com/photo-1580237541049-2d715a09486e?w=1600&q=70&fit=crop');background-size:cover;background-position:center top">
+  <div class="dest-header reveal">
+    <div>
+      <div class="s-label">Testimonials</div>
+      <h2 class="s-title">Stories from the Trail</h2>
+    </div>
+    <p class="s-sub">Real words from 48,000+ wanderers who trusted us with their adventures.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The AI itinerary for Spiti was frighteningly good. It knew about a lesser-known monastery not on any blog. That 4 AM sunrise over Key village changed something in me."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,var(--ember),#8b2200)">AR</div>
+        <div style="flex:1"><div class="testi-name">Aryan Rastogi</div><div class="testi-trip">Spiti Valley · 10-day Circuit</div></div>
+        <div class="testi-verified">✓ Verified</div>
+      </div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:.15s">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Solo female travel felt safe and seamless. Every hostel, transfer, and guide was vetted perfectly. Kasol in October — no words. The AI knew exactly what I needed."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,var(--teal),#005f5a)">SM</div>
+        <div style="flex:1"><div class="testi-name">Sneha Malhotra</div><div class="testi-trip">Kasol & Kheerganga · Solo</div></div>
+        <div class="testi-verified">✓ Verified</div>
+      </div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:.3s">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Luxury package for our anniversary. The tented camp at Chandratal with a private chef? That's not travel — that's a different dimension of living. 10 out of 10."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,var(--gold),#8b6914)">RK</div>
+        <div style="flex:1"><div class="testi-name">Rohit & Kavita</div><div class="testi-trip">Chandratal Luxury Experience</div></div>
+        <div class="testi-verified">✓ Verified</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter" style="background-image:linear-gradient(rgba(3,8,15,.92),rgba(3,8,15,.95)),url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1600&q=75&fit=crop');background-size:cover;background-position:center;background-attachment:fixed">
+  <div class="nl-inner reveal">
+    <div class="s-label" style="justify-content:center">Stay Connected</div>
+    <h2 class="s-title" style="text-align:center">Your Next Adventure<br>Starts in Your Inbox</h2>
+    <p class="s-sub" style="margin:0 auto;text-align:center">AI-curated destination drops, seasonal itineraries, early bird deals — weekly, never spammy.</p>
+    <div class="nl-form">
+      <input class="nl-inp" type="email" placeholder="your@email.com" id="nl-email">
+      <button class="btn-fire" onclick="subscribeNL()">Subscribe ✦</button>
+    </div>
+    <div class="nl-perks">
+      <span class="nl-perk">No spam, ever</span>
+      <span class="nl-perk">Unsubscribe anytime</span>
+      <span class="nl-perk">14,200+ subscribers</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">WanderNest</div>
+      <p class="footer-desc">India's first AI-powered hidden travel discovery platform. We believe every mountain has a story waiting to be yours.</p>
+      <div class="social-row">
+        <a href="#" class="soc" title="Instagram">📸</a>
+        <a href="#" class="soc" title="Twitter/X">𝕏</a>
+        <a href="#" class="soc" title="YouTube">▶</a>
+        <a href="#" class="soc" title="Facebook">👥</a>
+        <a href="#" class="soc" title="WhatsApp">💬</a>
+        <a href="#" class="soc" title="LinkedIn">in</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Destinations</h4>
+      <ul class="footer-links">
+        <li><a href="#">Uttarakhand</a></li>
+        <li><a href="#">Himachal Pradesh</a></li>
+        <li><a href="#">Ladakh & Spiti</a></li>
+        <li><a href="#">Kashmir Valley</a></li>
+        <li><a href="#">Northeast India</a></li>
+        <li><a href="#">Western Ghats</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul class="footer-links">
+        <li><a href="#">AI Trip Planner</a></li>
+        <li><a href="#">Custom Itineraries</a></li>
+        <li><a href="#">Group Bookings</a></li>
+        <li><a href="#">Photography Tours</a></li>
+        <li><a href="#">Corporate Retreats</a></li>
+        <li><a href="#">Travel Insurance</a></li>
+      </ul>
+    </div>
+    <div class="footer-newsletter-col">
+      <h4>Quick Subscribe</h4>
+      <p>Get weekly hidden gems and seasonal deals.</p>
+      <div class="footer-nl">
+        <input type="email" placeholder="your@email.com">
+        <button>Subscribe →</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 WanderNest Technologies Pvt. Ltd. · Made with ♥ for India's hidden mountains.</p>
+    <div class="footer-badges">
+      <span class="footer-badge">IATA Accredited</span>
+      <span class="footer-badge">SSL Secured</span>
+      <span class="footer-badge">DPIIT Recognised</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cur = document.getElementById('cursor'), ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)})();
+
+// ── STARS ──
+const starsEl=document.getElementById('stars');
+for(let i=0;i<140;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*2.5+.5;s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*65}%;--o:${Math.random()*.5+.15};--d:${Math.random()*4+2}s;--dl:${Math.random()*6}s`;starsEl.appendChild(s)}
+
+// ── NAV ──
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',scrollY>50)});
+
+// ── REVEAL ──
+const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>ro.observe(el));
+
+// ── PARALLAX ──
+window.addEventListener('scroll',()=>{const sy=scrollY;document.querySelectorAll('.parallax-layer').forEach(el=>{const sp=parseFloat(el.dataset.speed||0);el.style.transform=`translateY(${sy*sp}px)`})});
+
+// ── SEARCH ──
+function openSearch(){document.getElementById('search-overlay').classList.add('open');setTimeout(()=>document.getElementById('search-input').focus(),200)}
+function closeSearch(){document.getElementById('search-overlay').classList.remove('open')}
+function searchFor(t){document.getElementById('search-input').value=t;document.getElementById('search-input').focus()}
+document.getElementById('search-overlay').addEventListener('click',function(e){if(e.target===this)closeSearch()});
+
+// ── DEST FILTER ──
+function filterDest(btn,cat){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.dest-card').forEach(card=>{
+    const cats=card.dataset.cat||'';
+    card.style.display=(cat==='all'||cats.includes(cat))?'':'none'
+  })
+}
+
+// ── SAVE BUTTON ──
+function toggleSave(btn){btn.classList.toggle('saved');btn.textContent=btn.classList.contains('saved')?'♥':'♡'}
+
+// ── MAP ──
+function selectMapPlace(el,name,state,alt,season,diff){
+  document.querySelectorAll('.map-place-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  showTooltip(name,state,alt,season,diff);
+}
+function selectByDot(name,state,alt,season,diff){
+  // find and highlight list item
+  document.querySelectorAll('.map-place-item').forEach(i=>{
+    if(i.querySelector('.map-place-name').textContent===name)i.classList.add('active');
+    else i.classList.remove('active')
+  });
+  showTooltip(name,state,alt,season,diff);
+}
+function showTooltip(name,state,alt,season,diff){
+  const tt=document.getElementById('map-tooltip');
+  document.getElementById('tt-name').textContent=name;
+  document.getElementById('tt-state').textContent=state;
+  document.getElementById('tt-alt').textContent=alt;
+  document.getElementById('tt-season').textContent=season;
+  document.getElementById('tt-diff').textContent=diff;
+  tt.classList.add('show');
+  tt.style.left='20px';tt.style.top='20px';
+  clearTimeout(tt._hide);
+  tt._hide=setTimeout(()=>tt.classList.remove('show'),4000);
+}
+
+// ── PLANNER ──
+let planStep=1;
+function selPlanPill(el,grp){document.querySelectorAll(`#${grp} .pill`).forEach(p=>p.classList.remove('active'));el.classList.add('active')}
+function toggleMultiPill(el){el.classList.toggle('active')}
+function selPill(el){const p=el.closest('.pills')||el.parentElement;if(p)p.querySelectorAll('.pill').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+function planNext(step){
+  document.getElementById('ps'+step).classList.remove('active');
+  document.getElementById('pd'+step).classList.remove('active');document.getElementById('pd'+step).classList.add('done');
+  if(step<3){document.getElementById('sl'+step).classList.add('filled')}
+  planStep=step+1;
+  document.getElementById('ps'+planStep).classList.add('active');
+  document.getElementById('pd'+planStep).classList.add('active');
+  if(step===3){runAI()}
+}
+function planPrev(step){
+  document.getElementById('ps'+step).classList.remove('active');
+  document.getElementById('pd'+(step-1)).classList.remove('done');document.getElementById('pd'+(step-1)).classList.add('active');
+  if(step>1&&step<=4){try{document.getElementById('sl'+(step-1)).classList.remove('filled')}catch(e){}}
+  planStep=step-1;
+  document.getElementById('ps'+planStep).classList.add('active');
+}
+function runAI(){
+  const statuses=['Analysing 200+ destinations…','Cross-referencing 48K reviews…','Checking live weather data…','Calculating optimal route…','✦ Itinerary ready!'];
+  const icons=['⏳','🧠','🌤️','🗺️','✨'];
+  let i=0;
+  const iv=setInterval(()=>{
+    document.getElementById('plan-status').textContent=statuses[i];
+    document.getElementById('plan-anim').textContent=icons[i];
+    i++;
+    if(i>=statuses.length){clearInterval(iv);setTimeout(()=>{document.getElementById('plan-output').style.display='block'},300)}
+  },700)
+}
+
+// ── CALCULATOR ──
+const accCosts={Budget:800,['Mid-range']:1400,Luxury:3200};
+const transCosts={Shared:500,'Private Cab':1800,'Self-drive':1200,Helicopter:8000};
+const foodCosts={['Local Dhabas']:350,['Guesthouse Meals']:700,Gourmet:1800};
+function selCalcPill(el,grp){document.querySelectorAll(`#${grp} .pill`).forEach(p=>p.classList.remove('active'));el.classList.add('active')}
+function calcCost(){
+  const pax=parseInt(document.getElementById('calc-pax').value);
+  const days=parseInt(document.getElementById('calc-days').value);
+  document.getElementById('cv-pax').textContent=pax;
+  document.getElementById('cv-days').textContent=days+' days';
+  const accSel=document.querySelector('#calc-acc .pill.active')?.textContent||'Mid-range';
+  const transSel=document.querySelector('#calc-trans .pill.active')?.textContent||'Shared';
+  const foodSel=document.querySelector('#calc-food .pill.active')?.textContent||'Guesthouse Meals';
+  const acc=(accCosts[accSel]||1400)*pax*days;
+  const trans=(transCosts[transSel]||500)*pax*days;
+  const food=(foodCosts[foodSel]||700)*pax*days;
+  const act=Math.round((acc+trans+food)*.22);
+  const total=acc+trans+food+act;
+  const fmt=n=>'₹'+n.toLocaleString('en-IN');
+  document.getElementById('total-cost').textContent=fmt(total);
+  document.getElementById('c-acc').textContent=fmt(acc);
+  document.getElementById('c-trans').textContent=fmt(trans);
+  document.getElementById('c-food').textContent=fmt(food);
+  document.getElementById('c-act').textContent=fmt(act);
+  const pAcc=Math.round(acc/total*100),pTrans=Math.round(trans/total*100),pFood=Math.round(food/total*100),pAct=100-pAcc-pTrans-pFood;
+  document.getElementById('bar-acc').style.width=pAcc+'%';document.getElementById('pct-acc').textContent=pAcc+'%';
+  document.getElementById('bar-trans').style.width=pTrans+'%';document.getElementById('pct-trans').textContent=pTrans+'%';
+  document.getElementById('bar-food').style.width=pFood+'%';document.getElementById('pct-food').textContent=pFood+'%';
+  document.getElementById('bar-act').style.width=pAct+'%';document.getElementById('pct-act').textContent=pAct+'%';
+}
+calcCost();
+
+// ── BOOKING MODAL ──
+let mStep=1, addonTotal=0;
+const basePrice=18499;
+function openModal(dest){
+  document.getElementById('modal-dest-name').textContent=(dest+' · WanderNest Trip')||'Spiti Valley Expedition';
+  document.getElementById('booking-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+  mStep=1;renderModalStep();
+}
+function closeModal(){
+  document.getElementById('booking-modal').classList.remove('open');
+  document.body.style.overflow='';
+  mStep=1;
+  document.getElementById('booking-success').style.display='none';
+  document.getElementById('confirm-review').style.display='block';
+  renderModalStep();
+}
+document.getElementById('booking-modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+function renderModalStep(){
+  for(let i=1;i<=5;i++){
+    document.getElementById('mstep'+i).classList.remove('active');
+    document.getElementById('ms'+i).classList.remove('done','current');
+    document.getElementById('msl'+i).classList.remove('current');
+  }
+  document.getElementById('mstep'+mStep).classList.add('active');
+  document.getElementById('ms'+mStep).classList.add('current');
+  document.getElementById('msl'+mStep).classList.add('current');
+  for(let i=1;i<mStep;i++){document.getElementById('ms'+i).classList.add('done');document.getElementById('ms'+i).textContent='✓'}
+  document.getElementById('modal-step-counter').textContent='Step '+mStep+' of 5';
+  document.getElementById('modal-prev-btn').style.visibility=mStep>1?'visible':'hidden';
+  const nBtn=document.getElementById('modal-next-btn');
+  if(mStep===5){nBtn.textContent='Confirm & Pay 🔒';nBtn.innerHTML='<span>🔒</span> Confirm & Pay'}
+  else if(mStep===4){nBtn.innerHTML='Continue to Review <span>→</span>'}
+  else{nBtn.innerHTML='Continue <span>→</span>'}
+  updateSummary();
+}
+function modalNext(){
+  if(mStep===5){confirmBooking();return}
+  if(mStep<5){mStep++;renderModalStep()}
+}
+function modalPrev(){if(mStep>1){mStep--;renderModalStep()}}
+function updateSummary(){
+  const dest=document.getElementById('book-dest')?.value||'Spiti Valley';
+  const pkg=document.getElementById('book-pkg')?.value||'Comfortable';
+  const adults=parseInt(document.getElementById('book-adults')?.value||2);
+  const paxTotal=adults*basePrice+addonTotal;
+  document.getElementById('sum-dest').textContent=dest.split(',')[0];
+  document.getElementById('sum-pkg').textContent=pkg.split(' — ')[0];
+  document.getElementById('sum-pax').textContent=adults+' Adult'+(adults>1?'s':'');
+  document.getElementById('sum-total').textContent='₹'+paxTotal.toLocaleString('en-IN');
+  document.getElementById('conf-dest').textContent=dest.split(',')[0]+' Expedition';
+  document.getElementById('conf-total').textContent='₹'+paxTotal.toLocaleString('en-IN');
+}
+function toggleAddon(el,price){
+  el.classList.toggle('selected');
+  addonTotal+=el.classList.contains('selected')?price:-price;
+  updateSummary();
+}
+function selPay(el){document.querySelectorAll('.pay-method').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+document.getElementById('card-num').addEventListener('input',function(){let v=this.value.replace(/\D/g,'').substring(0,16);this.value=v.replace(/(\d{4})/g,'$1 ').trim()});
+function confirmBooking(){
+  const ref='WN-2025-'+Math.floor(1000+Math.random()*9000);
+  document.getElementById('booking-ref').textContent=ref;
+  document.getElementById('booking-success').style.display='block';
+  document.getElementById('confirm-review').style.display='none';
+  document.getElementById('modal-footer').style.display='none';
+  document.querySelector('.modal-steps').style.display='none';
+}
+
+// ── NEWSLETTER ──
+function subscribeNL(){
+  const el=document.getElementById('nl-email');
+  if(el.value.includes('@')){el.value='';el.placeholder='✓ You\'re subscribed! Check your inbox.';el.style.borderColor='var(--teal)'}
+}
+
+// ── SET DEFAULT DATES ──
+const today=new Date();
+const y=today.getFullYear(),m=String(today.getMonth()+1).padStart(2,'0'),d=String(today.getDate()).padStart(2,'0');
+const startEl=document.getElementById('book-start');
+if(startEl){startEl.min=`${y}-${m}-${d}`;startEl.value=`${y}-${m}-${d}`}
+</script>
+</body>
+</html>
